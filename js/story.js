@@ -159,17 +159,7 @@
     };
   }
 
-  /* ---------- 4. mouth ---------- */
-  {
-    const f = new Film('#mouth', [.3, .5, .7, .9]), head = new Head($('.head', f.stage)), lines = $$('.lines p', f.stage); let keys;
-    f.layout = () => { const z = wide ? W * .34 / (46 * hs) : Math.min(.9, H * .4 / (64 * hs)); keys = [[0, 32, 40, .5, .6, 1], [.2, 32, 40, wide ? .28 : .5, wide ? .56 : .34, z], [1, 32, 40, wide ? .28 : .5, wide ? .56 : .34, z]]; };
-    f.render = p => {
-      const talk = p > .24 && p < .9, on = Math.floor(seg(p, .26, .85) * 3.99); head.camera(keys, p);
-      head.look({ eyes: blink() ? 'closed' : 'open', mouth: talk ? (tick % 4 < 2 && !calm ? 'o' : 'open') : 'smile' }); lines.forEach((e, j) => e.classList.toggle('on', p > .24 && j <= on));
-    };
-  }
-
-  /* ---------- 5. the rest of the body: hands, then legs ---------- */
+  /* ---------- 4. the rest of the body: hands, then legs ---------- */
   {
     /* times below run from 0 to T, as in the page's data-in for this section */
     const T = .93, f = new Film('#body', [.05, .2, .31, .41, .51, .63, .745, .84, .92].map(v => v / T)), head = new Head($('.head', f.stage)), c = $('.map', f.stage), x = c.getContext('2d');

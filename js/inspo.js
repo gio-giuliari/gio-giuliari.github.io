@@ -32,16 +32,16 @@
       const N = 1500, n = Math.floor(N * go);
       for (let i = 0; i < n; i++) { const row = Math.floor(i / 500), u = i % 500 / 500, a = u * TAU * (5 + row), r = 9 + 3 * Math.sin(u * 7 + row * 2), px = 12 + u * 58 + Math.cos(a) * r * .75, py = 30 + row * 21 + Math.sin(a) * r + Math.sin(u * 5) * 3; R(x, px, py, row === 1 ? 2 : 3, 2, row === 1 ? '#d9657a' : '#b3202c'); if (i % 83 === 0) R(x, px, py, 1, Math.min(22 * hash(i, 9), (n - i) / 14), '#b3202c'); }
     } },
-    /* a lumpy pink thing on a rod, not quite standing still */
-    west: { w: 84, h: 100, still: 10, f(x, t) {
-      R(x, 0, 0, 84, 100, '#cfe0e6'); R(x, 0, 80, 84, 20, '#a9bfc8'); E(x, 44, 92, 26, 3, '#8fa8b2'); R(x, 27, 80, 30, 12, '#fbfbf8'); R(x, 49, 80, 8, 12, '#dfe3e2');
-      const w = Math.sin(t * .16) * 2.5; L(x, 41, 80, 41 + w, 56, 2, '#5a5f66');
-      const cx = 42 + w * 1.6, cy = 38 + Math.sin(t * .32), T = ['#fbc9d6', '#f29bb0', '#d9738f', '#a94a68'], Y = ['#fbe48a', '#f2c94c', '#cf9d2c', '#94691c'], B = ['#a6ece0', '#5fc9bb', '#37998f', '#216760'];
-      for (let b = 4; b < 76; b++) for (let a = 4; a < 82; a++) {
-        const dx = a - cx, dy = (b - cy) * .86, an = Math.atan2(dy, dx), r = Math.hypot(dx, dy), e = 22 + 5 * Math.sin(2 * an + 1) + 4 * Math.sin(3 * an + 2 + w * .12) + 2 * Math.sin(7 * an);
-        if (r > e) continue; const g = hash(a, b), l = (-dx * .55 - dy * .8) / e + (g - .5) * .5 + .25 * Math.sin(a * .5) * Math.cos(b * .45), p = Math.sin(dx * .16 + 1) + Math.cos(dy * .19 - dx * .05), set = p > 1.15 ? Y : p < -1.1 ? B : T;
-        R(x, a, b, 1, 1, r > e - 1.2 ? '#5e2436' : set[l > .5 ? 0 : l > -.05 ? 1 : l > -.6 ? 2 : 3]);
-      }
+    /* a quiet figure; vines grow out of it, leaf by leaf, then draw back in */
+    baeza: { w: 84, h: 100, still: 80, f(x, t) {
+      const G = ['#4a1328', '#5c1a30', '#6e2238', '#3a0f24'].map(rgb), Q = ['#17303a', '#1f424a', '#2b5a5c', '#c98a4a', '#122029'].map(rgb);
+      const body = (a, b) => ((a - 42) / 11) ** 2 + ((b - 50) / 14) ** 2 < 1 || (Math.abs(a - 42) < 5 && b > 58 && b < 78) || ((a - 42) / 30) ** 2 + ((b - 101) / 27) ** 2 < 1;
+      pixels(x, 84, 100, (a, b) => { const n = hash(a, b), m = Math.sin(a * .16 + Math.sin(b * .11) * 2) + Math.cos(b * .19); if (body(a, b)) return Q[n > .965 ? 3 : body(a - 2, b - 2) ? (m + n > 1.3 ? 2 : m + n > .2 ? 1 : 0) : 4]; const h = Math.hypot(a - 42, b - 46); return h > 27 && h < 29 && n > .35 ? [201, 138, 74] : G[m + n > 1.6 ? 2 : m + n > .5 ? 1 : m + n > -.8 ? 0 : 3]; });
+      const q = t % 200, grow = q < 80 ? q / 80 : q < 170 ? 1 : 1 - (q - 170) / 30, LEAF = ['#3f8f5a', '#6fbf6a', '#2c6e4a', '#a8d07a'];
+      const vine = (px, py, an, len, s) => { let a = px, b = py; const n = Math.floor(len * grow); for (let i = 0; i < n; i++) { an += Math.sin(i * .28 + s) * .09 + Math.sin(t * .06 + s) * .004; a += Math.cos(an); b += Math.sin(an); R(x, a, b, i < len * .4 ? 2 : 1, 1, '#2c6e4a'); if (i % 5 === 3) { const d = i % 2 ? 1 : -1, k = Math.min(1, (n - i) / 6), u = a + Math.cos(an + d * 1.3) * 3 * k, v = b + Math.sin(an + d * 1.3) * 3 * k; E(x, u, v, 2.6 * k, 1.8 * k, LEAF[(i + s) % 4]); } } if (grow > .9 && s % 2) { E(x, a, b, 2.5, 2.5, '#f29bb0'); R(x, a, b, 1, 1, '#ffd35a'); } };
+      [[-2.75, 26], [-2.4, 34], [-2.05, 38], [-1.72, 41], [-1.4, 40], [-1.08, 38], [-.72, 33], [-.38, 26]].forEach(([an, len], i) => vine(42 + Math.cos(an) * 9, 48 + Math.sin(an) * 11, an, len, i));
+      [[-2.6, 24], [-.5, 24], [-1.9, 14], [-1.2, 14]].forEach(([an, len], i) => vine(42, 88, an, len, i + 9));
+      [[35, 51], [45, 51]].forEach(([a, b]) => { R(x, a, b, 5, 1, '#e0b070'); R(x, a + 1, b + 1, 3, 1, '#e0b070'); }); R(x, 40, 59, 5, 1, '#c98a4a');
     } },
     /* light and art */
     drapes: { f(x, t) {

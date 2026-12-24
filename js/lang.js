@@ -279,11 +279,11 @@ Inspo.|Inspo.|Inspo.
 What goes in through the eyes, and what comes out of the mouth.|Ce qui entre par les yeux, et ce qui sort par la bouche.|Quello che entra dagli occhi, e quello che esce dalla bocca.
 Three artists|Trois artistes|Tre artisti
 Scribbles, loops and a lot of air.|Des gribouillis, des boucles et beaucoup d’air.|Scarabocchi, riccioli e tanta aria.
-Lumps with a personality.|Des bosses qui ont du caractère.|Bozzi con una personalità.
+Bodies that grow leaves.|Des corps où poussent des feuilles.|Corpi che mettono le foglie.
 Colours to stand in front of for a while.|Des couleurs devant lesquelles rester un moment.|Colori davanti a cui fermarsi un po’.
 See the real thing|Voir les vraies œuvres|Guarda le opere vere
 Pixel homage to Cy Twombly: red loops written over a cream wall|Hommage en pixels à Cy Twombly : des boucles rouges sur un mur crème|Omaggio in pixel a Cy Twombly: riccioli rossi su un muro color crema
-Pixel homage to Franz West: a lumpy pink sculpture wobbling on a plinth|Hommage en pixels à Franz West : une sculpture rose et bosselée qui oscille sur un socle|Omaggio in pixel a Franz West: una scultura rosa e bitorzoluta che oscilla su un piedistallo
+Pixel homage to Felipe Baeza: a quiet figure with vines growing out of it|Hommage en pixels à Felipe Baeza : une silhouette calme d’où poussent des lianes|Omaggio in pixel a Felipe Baeza: una figura quieta da cui crescono dei rampicanti
 Pixel homage to Mark Rothko: soft fields of colour that slowly change|Hommage en pixels à Mark Rothko : des champs de couleur qui changent lentement|Omaggio in pixel a Mark Rothko: campi di colore sfumati che cambiano lentamente
 Vibes|Vibes|Vibes
 My Pinterest boards, redrawn in pixels.|Mes tableaux Pinterest, redessinés en pixels.|Le mie bacheche Pinterest, ridisegnate in pixel.
@@ -294,15 +294,8 @@ More plants than chairs|Plus de plantes que de chaises|Più piante che sedie
 Bikes, not cars|Des vélos, pas des voitures|Bici, non auto
 Two wheels are enough|Deux roues suffisent|Due ruote bastano
 A bit of an overkill|Un peu trop, peut-être|Forse un po’ troppo
-Gio recites a poem|Gio récite un poème|Gio recita una poesia
-Poems|Poèmes|Poesie
-Poems, out loud.|Poèmes, à voix haute.|Poesie, ad alta voce.
-Read it|Le lire|Leggila
-Read all the poems|Lire tous les poèmes|Leggi tutte le poesie
-Leave the poems|Quitter les poèmes|Esci dalle poesie
-The poems.|Les poèmes.|Le poesie.
-The poems|Les poèmes|Le poesie
-In English, with some Italian. New ones appear on|En anglais, avec un peu d’italien. Les nouveaux paraissent sur|In inglese, con un po’ di italiano. Quelle nuove escono su
+A few poems|Quelques poèmes|Qualche poesia
+More on|D’autres sur|Altre su
 Leave the gallery|Quitter la galerie|Esci dalla galleria
 The gallery.|La galerie.|La galleria.
 Places, people and nature, from the last few years. Turn the sound on for the drums.|Des lieux, des gens et de la nature, ces dernières années. Mettez le son pour les tambours.|Luoghi, persone e natura, dagli ultimi anni. Accendi l’audio per i tamburi.
