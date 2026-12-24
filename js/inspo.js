@@ -1,4 +1,4 @@
-/* The Inspo section: three homages to artists and eight small mood pictures, all drawn here in code.
+/* The Inspo section: three homages to artists and small mood pictures for music and for the Pinterest boards, all drawn here in code.
    They are new pictures in the spirit of the originals, not copies. Each one is a function of the canvas and a tick t. */
 {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2;
@@ -11,6 +11,7 @@
   /* one colour per pixel */
   const pixels = (x, w, h, f) => { const im = x.createImageData(w, h); for (let b = 0, i = 0; b < h; b++) for (let a = 0; a < w; a++, i += 4) { const c = f(a, b); im.data[i] = c[0]; im.data[i + 1] = c[1]; im.data[i + 2] = c[2]; im.data[i + 3] = 255; } x.putImageData(im, 0, 0); };
 
+  const eq = (x, t, c) => { R(x, 0, 44, 48, 4, '#0c0c10'); for (let i = 0; i < 12; i++) { const h = 1 + Math.round(1.5 + 1.5 * Math.sin(t * (.35 + hash(i, 1) * .4) + i * 1.7)); R(x, i * 4 + 1, 48 - h, 2, h, c); } };
   const MOODS = [['#6d1a1c', '#d9482b', '#f0a03c', '#3f0f1a'], ['#d99a2b', '#f6d365', '#e2662a', '#b8322a'], ['#16204a', '#2f57a6', '#0d1230', '#86a4dc'], ['#3a2036', '#b0486e', '#e9a0a8', '#2a1230']].map(m => m.map(rgb));
   const DRAW = {
     /* soft fields of colour that breathe, and slowly change mood */
@@ -42,6 +43,34 @@
       [[-2.75, 26], [-2.4, 34], [-2.05, 38], [-1.72, 41], [-1.4, 40], [-1.08, 38], [-.72, 33], [-.38, 26]].forEach(([an, len], i) => vine(42 + Math.cos(an) * 9, 48 + Math.sin(an) * 11, an, len, i));
       [[-2.6, 24], [-.5, 24], [-1.9, 14], [-1.2, 14]].forEach(([an, len], i) => vine(42, 88, an, len, i + 9));
       [[35, 51], [45, 51]].forEach(([a, b]) => { R(x, a, b, 5, 1, '#e0b070'); R(x, a + 1, b + 1, 3, 1, '#e0b070'); }); R(x, 40, 59, 5, 1, '#c98a4a');
+    } },
+    /* music: a mood for each, with a little equaliser along the bottom */
+    boniver: { f(x, t) { /* a cabin in the snow */
+      bands(x, 48, 0, 34, ['#5b6b8c', '#7d8dab', '#a7b4c8', '#cfd6e0']); [[4, 12, 7], [13, 16, 6], [43, 11, 7], [35, 17, 5]].forEach(([a, b, k]) => { for (let i = 0; i < 24; i++) R(x, a - k * i / 24 * (1 - (i % 6) * .05), b + i, 2 * k * i / 24, 1, i % 6 < 2 ? '#e8edf3' : '#2c4640'); });
+      E(x, 24, 46, 40, 12, '#eef2f6'); R(x, 16, 26, 17, 12, '#6b4630'); for (let i = 0; i < 6; i++) R(x, 16, 27 + i * 2, 17, 1, '#54361f'); for (let i = 0; i < 7; i++) R(x, 14 + i, 26 - i, 21 - 2 * i, 1, i > 3 ? '#fff' : '#f3f6f9'); R(x, 28, 17, 3, 6, '#54361f'); R(x, 20, 29, 5, 5, t % 23 ? '#ffd35a' : '#f0a03c'); R(x, 22, 29, 1, 5, '#54361f'); R(x, 28, 30, 3, 8, '#3a2415');
+      for (let i = 0; i < 4; i++) { const k = (t * .4 + i * 4) % 16; E(x, 29 + Math.sin(k * .5) * 2, 16 - k, 1 + k * .14, 1 + k * .12, '#dfe5ec'); } for (let i = 0; i < 28; i++) R(x, (hash(i, 1) * 48 + Math.sin(t * .1 + i) * 2 + 48) % 48, (hash(i, 2) * 48 + t * (.3 + hash(i, 3) * .3)) % 48, 1, 1, '#fff'); eq(x, t, '#5b6b8c');
+    } },
+    blake: { f(x, t) { /* night water and piano keys */
+      bands(x, 48, 0, 32, ['#0b1030', '#131c4a', '#1d2d6b', '#2b4590']); E(x, 33, 11, 5, 5, '#dfe8ff'); for (let i = 1; i < 6; i++) { const k = (t * .35 + i * 6) % 30; for (let a = 0; a < 40; a++) { const g = a * TAU / 40; R(x, 18 + Math.cos(g) * k, 22 + Math.sin(g) * k * .4, 1, 1, k < 12 ? '#9fc0ff' : k < 22 ? '#5f86d8' : '#2f4f9f'); } }
+      E(x, 18, 20, 2, 2, '#fff'); for (let i = 0; i < 8; i++) { const d = (Math.floor(t / 4) * 5) % 8 === i ? 1 : 0; R(x, i * 6, 32 + d, 5, 12, d ? '#bcd0ff' : '#f5f5f7'); } [0, 1, 3, 4, 5].forEach(i => R(x, i * 6 + 4, 32, 3, 7, '#0b1030')); eq(x, t, '#5f86d8');
+    } },
+    bunny: { f(x, t) { /* a rabbit in sunglasses at the beach */
+      bands(x, 48, 0, 26, ['#ff8a5c', '#ffa95c', '#ffd06b']); E(x, 38, 20, 6, 6, '#fff1b0'); R(x, 0, 24, 48, 9, '#1fa7b8'); for (let i = 0; i < 6; i++) R(x, (i * 9 + t * .4) % 50 - 2, 26 + i % 3 * 2, 5, 1, '#a6ece0'); R(x, 0, 32, 48, 16, '#f0d49a');
+      const s = Math.sin(t * .12); L(x, 7, 40, 9 + s, 14, 2, '#7a5236'); for (let i = 0; i < 7; i++) { const g = -Math.PI + i * .55 - .1; L(x, 9 + s, 13, 9 + s + Math.cos(g) * 10, 14 + Math.sin(g) * 6 + 2, 2, '#2c8a4a'); }
+      const y = t % 6 < 3 ? 0 : 1; [23, 30].forEach((a, i) => { E(x, a + (i ? 1 : 0), 14 + y, 2.5, 8, '#fff'); E(x, a + (i ? 1 : 0), 14 + y, 1.2, 6, '#ff9ec0'); }); E(x, 27, 26 + y, 8, 7, '#fff'); E(x, 27, 41 + y, 7, 8, '#e0453a'); R(x, 20, 23 + y, 6, 4, '#1d1d1f'); R(x, 28, 23 + y, 6, 4, '#1d1d1f'); R(x, 26, 24 + y, 2, 1, '#1d1d1f'); R(x, 21, 24 + y, 2, 1, '#7fd0ff'); R(x, 29, 24 + y, 2, 1, '#7fd0ff'); R(x, 26, 28 + y, 2, 1, '#ff86b6'); L(x, 33, 38 + y, 38, 33 - y * 3, 2, '#fff'); eq(x, t, '#e0453a');
+    } },
+    strokes: { f(x, t) { /* a guitar over the city at night */
+      R(x, 0, 0, 48, 48, '#141220'); for (let i = 0; i < 9; i++) { const h = 12 + hash(i, 5) * 20; R(x, i * 6 - 1, 44 - h, 5, h, '#2a2740'); for (let b = 2; b < h - 2; b += 3) for (let a = 0; a < 2; a++) if (hash(i * 9 + a, b + Math.floor(t / 25 + i) * .01) > .45) R(x, i * 6 + a * 2, 44 - h + b, 1, 1, '#f2c94c'); }
+      const s = Math.sin(t * .5) > .2 ? 1 : 0; L(x, 21, 27, 39, 6, 3, '#1d1d1f'); L(x, 22, 27, 39, 7, 2, '#c98b4a'); R(x, 38, 3, 6, 5, '#e8e2d4'); E(x, 15, 34, 8, 7, '#e0453a'); E(x, 21, 28, 6, 5, '#e0453a'); E(x, 17, 32, 5, 4, '#f5f5f7'); R(x, 12, 34, 5, 2, '#1d1d1f'); L(x, 13, 35 + s, 39, 6, 1, '#dfe6f0');
+      if (s) [[5, 22], [8, 18], [28, 38], [31, 34]].forEach(([a, b]) => R(x, a, b, 2, 2, '#ffd35a')); eq(x, t, '#e0453a');
+    } },
+    ocean: { f(x, t) { /* an orange car along the sea */
+      bands(x, 48, 0, 22, ['#ff9e6b', '#ffb98a', '#ffd9b0']); R(x, 0, 21, 48, 13, '#2f6fb0'); for (let i = 0; i < 9; i++) R(x, (i * 7 + Math.sin(t * .08 + i) * 3 + 48) % 48, 22 + i % 5 * 2, 5, 1, '#8fc4ee'); E(x, 24, 21, 6, 6, '#fff1c4'); R(x, 0, 21, 48, 1, '#8fc4ee'); R(x, 18, 23, 12, 1, '#ffe2b0'); R(x, 20, 25, 8, 1, '#ffe2b0');
+      R(x, 0, 33, 48, 15, '#4a4a55'); for (let i = -1; i < 4; i++) R(x, i * 16 + 16 - t * 2 % 16, 42, 8, 1, '#f5f5f7'); const y = t % 5 < 1 ? 1 : 0; R(x, 7, 32 + y, 34, 6, '#e2662a'); R(x, 7, 32 + y, 34, 1, '#ff9a45'); for (let i = 0; i < 5; i++) R(x, 16 - i, 27 + i + y, 14 + 2 * i, 1, '#e2662a'); R(x, 17, 28 + y, 5, 3, '#bfe0ee'); R(x, 24, 28 + y, 5, 3, '#bfe0ee'); R(x, 40, 33 + y, 2, 2, '#fff1b0'); [14, 34].forEach(a => { E(x, a, 38, 4, 4, '#1d1d1f'); E(x, a, 38, 2, 2, '#c3c8d2'); }); eq(x, t, '#ff9a45');
+    } },
+    rosalia: { f(x, t) { /* a red fan opening and closing under the moon */
+      R(x, 0, 0, 48, 48, '#3a0a18'); E(x, 24, 20, 18, 18, '#5c1226'); const k = .55 + .45 * Math.sin(t * .12), n = 13; for (let i = 0; i < n; i++) { const g = -Math.PI / 2 + (i - 6) * .21 * k; for (let q = 0; q < 6; q++) L(x, 24, 40, 24 + Math.cos(g + q * .035 * k) * 27, 40 + Math.sin(g + q * .035 * k) * 27, 1, i % 2 ? '#e0302f' : '#b81d2c'); L(x, 24, 40, 24 + Math.cos(g) * 28, 40 + Math.sin(g) * 28, 1, '#ffd35a'); E(x, 24 + Math.cos(g) * 28, 40 + Math.sin(g) * 28, 1.5, 1.5, '#ff86b6'); }
+      E(x, 24, 40, 3, 3, '#ffd35a'); for (let i = 0; i < 9; i++) { const b = (hash(i, 3) * 48 + t * .35) % 48; R(x, hash(i, 4) * 48 + Math.sin(t * .1 + i) * 2, b, 2, 1, '#ff5a5f'); } eq(x, t, '#ffd35a');
     } },
     /* light and art */
     drapes: { f(x, t) {

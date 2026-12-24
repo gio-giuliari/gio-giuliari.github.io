@@ -277,7 +277,11 @@ Co-founder and president, 2021 to 2022. A team of 20+ students running conferenc
 Inspo|Inspo|Inspo
 Inspo.|Inspo.|Inspo.
 What goes in through the eyes, and what comes out of the mouth.|Ce qui entre par les yeux, et ce qui sort par la bouche.|Quello che entra dagli occhi, e quello che esce dalla bocca.
-Three artists|Trois artistes|Tre artisti
+My eyes are full of…|Mes yeux sont pleins de…|I miei occhi sono pieni di…
+I vibe to…|Je vibre sur…|Vibro con…
+Play music|Mettre la musique|Metti la musica
+Stop the music|Couper la musique|Ferma la musica
+My Spotify|Mon Spotify|Il mio Spotify
 Scribbles, loops and a lot of air.|Des gribouillis, des boucles et beaucoup d’air.|Scarabocchi, riccioli e tanta aria.
 Bodies that grow leaves.|Des corps où poussent des feuilles.|Corpi che mettono le foglie.
 Colours to stand in front of for a while.|Des couleurs devant lesquelles rester un moment.|Colori davanti a cui fermarsi un po’.

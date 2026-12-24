@@ -101,11 +101,23 @@
   <!-- 5. Inspo: artists and moods drawn in js/inspo.js, then a few poems -->
   <section class="tile black" id="inspo" aria-label="Inspo"><div class="wide">
     <h2 class="hero">Inspo.</h2><p class="lead">What goes in through the eyes, and what comes out of the mouth.</p>
-    <h3 class="display">Three artists</h3>
+    <h3 class="display">My eyes are full of…</h3>
     <div class="arts">
       <figure class="art"><canvas class="px" data-inspo="twombly" role="img" aria-label="Pixel homage to Cy Twombly: red loops written over a cream wall"></canvas><figcaption><b>Cy Twombly</b><span>Scribbles, loops and a lot of air.</span><a href="https://cytwombly.org/">See the real thing</a></figcaption></figure>
       <figure class="art"><canvas class="px" data-inspo="baeza" role="img" aria-label="Pixel homage to Felipe Baeza: a quiet figure with vines growing out of it"></canvas><figcaption><b>Felipe Baeza</b><span>Bodies that grow leaves.</span><a href="https://www.felipebaeza.com/">See the real thing</a></figcaption></figure>
       <figure class="art"><canvas class="px" data-inspo="rothko" role="img" aria-label="Pixel homage to Mark Rothko: soft fields of colour that slowly change"></canvas><figcaption><b>Mark Rothko</b><span>Colours to stand in front of for a while.</span><a href="https://www.tate.org.uk/art/artists/mark-rothko-1875">See the real thing</a></figcaption></figure>
+    </div>
+    <div id="tunes">
+    <div class="tunes-head"><h3 class="display">I vibe to…</h3><button type="button" class="pill ghost" id="music" aria-pressed="false">Play music</button></div>
+    <div class="tunes">
+      <a class="vibe" href="https://open.spotify.com/artist/4LEiUm1SRbFMgfqnQTwUbQ"><canvas class="px" data-inspo="boniver" aria-hidden="true"></canvas><b>Bon Iver</b></a>
+      <a class="vibe" href="https://open.spotify.com/artist/53KwLdlmrlCelAZMaLVZqU"><canvas class="px" data-inspo="blake" aria-hidden="true"></canvas><b>James Blake</b></a>
+      <a class="vibe" href="https://open.spotify.com/artist/4q3ewBCX7sLwd24euuV69X"><canvas class="px" data-inspo="bunny" aria-hidden="true"></canvas><b>Bad Bunny</b></a>
+      <a class="vibe" href="https://open.spotify.com/artist/0epOFNiUfyON9EYx7Tpr6V"><canvas class="px" data-inspo="strokes" aria-hidden="true"></canvas><b>The Strokes</b></a>
+      <a class="vibe" href="https://open.spotify.com/artist/2h93pZq0e7k5yf4dywlkpM"><canvas class="px" data-inspo="ocean" aria-hidden="true"></canvas><b>Frank Ocean</b></a>
+      <a class="vibe" href="https://open.spotify.com/artist/7ltDVBr6mKbRvohxheJ9h1"><canvas class="px" data-inspo="rosalia" aria-hidden="true"></canvas><b>Rosalía</b></a>
+    </div>
+    <p class="mine"><a class="pill" href="https://open.spotify.com/user/giovanni.giuliari2">My Spotify</a></p>
     </div>
     <h3 class="display">Vibes</h3><p>My Pinterest boards, redrawn in pixels.</p>
     <div class="vibes">
@@ -182,6 +194,7 @@
 <script src="js/portals.js"></script>
 <script src="js/tour.js"></script>
 <script src="js/inspo.js"></script>
+<script src="js/music.js"></script>
 <!-- last, so the first picture never waits for the network. Only the portal wipes use it -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 </body>

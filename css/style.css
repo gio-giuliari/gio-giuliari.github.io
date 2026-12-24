@@ -172,6 +172,10 @@ footer small { font-size: 13px; color: #a9afc6; }
 #inspo { scroll-margin-top: 0; } #inspo .display { margin-top: 64px; } #inspo .display + p { margin-top: 8px; color: #ccc; }
 .arts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 48px); margin-top: 28px; } .art canvas { width: 100%; aspect-ratio: 84 / 100; }
 .art figcaption { display: grid; gap: 4px; justify-items: start; margin-top: 16px; } .art b { font: 600 21px/1.2 var(--sans); letter-spacing: -.01em; } .art span, .vibe span { color: #ccc; } .art a { padding: 8px 0; }
+.tunes-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 64px; } #inspo .tunes-head .display { margin-top: 0; } #music { color: #f5f5f7; cursor: pointer; font: inherit; line-height: 1.2; } #music::before { content: "♪"; margin-right: 8px; } #music[aria-pressed=true] { background: #f5f5f7; color: var(--ink); }
+.tunes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 16px; margin-top: 28px; } .tunes .vibe { grid-template-columns: 1fr; align-content: start; } #inspo .mine { margin-top: 32px; }
+@media (max-width: 899px) { .tunes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .tunes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .vibes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 32px 20px; margin-top: 28px; }
 .vibe { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4px; } .black .vibe { color: #f5f5f7; text-decoration: none; } .vibe canvas { width: 100%; aspect-ratio: 1; transition: transform .2s steps(3); } .vibe:hover canvas { transform: translateY(-6px); } .vibe:hover b { text-decoration: underline; }
 .vibe b { grid-column: 1 / -1; margin-top: 14px; font-weight: 600; font-size: 19px; line-height: 1.3; } .vibe span { grid-column: 1 / -1; }
