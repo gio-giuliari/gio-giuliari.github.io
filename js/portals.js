@@ -1,5 +1,5 @@
 /* Pictures, swirling doors, and the rooms behind them.
-   A room opens when the URL hash is #lab or #gallery, so each can be linked to. #lab-cash opens the lab at that project. */
+   A room opens when the URL hash is #lab, #gallery or #poems, so each can be linked to. #lab-cash opens the lab at that project. */
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const S = window.Sprites;
@@ -43,7 +43,7 @@
   }
 
   /* ---------- rooms ---------- */
-  const ROOMS = ['lab', 'gallery'], page = $('#wipe');
+  const ROOMS = ['lab', 'gallery', 'poems'], page = $('#wipe');
   const hash = () => location.hash.slice(1), room = h => { const id = h.split('-')[0]; return ROOMS.includes(id) ? id : null; };
   /* scroll the open room to the project named in the hash, or to its top */
   const aim = d => { const box = $('.room-scroll', d), to = document.getElementById(hash()); box.scrollTop = to && box.contains(to) ? to.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - $('.room-bar', d).offsetHeight : 0; };
@@ -53,7 +53,7 @@
     const cols = Math.ceil(innerWidth / 80), rows = Math.ceil(innerHeight / 80);
     el.style.cssText = `--wc:${color};grid-template:repeat(${rows},1fr)/repeat(${cols},1fr)`;
     el.innerHTML = '<i></i>'.repeat(cols * rows);
-    return new Promise(done => gsap.fromTo(el.children, { scale: cover ? 0 : 1.03 }, { scale: cover ? 1.03 : 0, duration: .16, ease: 'steps(4)', stagger: { amount: .34, from: 'random' }, onComplete: done }));
+    return new Promise(done => { setTimeout(done, 1200); /* never wait for a stalled animation */ gsap.fromTo(el.children, { scale: cover ? 0 : 1.03 }, { scale: cover ? 1.03 : 0, duration: .16, ease: 'steps(4)', stagger: { amount: .34, from: 'random' }, onComplete: done }); });
   }
   async function enter(id) {
     const d = $('#room-' + id), inner = $('.wipe', d), color = d.dataset.wipe;

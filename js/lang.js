@@ -237,7 +237,7 @@ Say hi.|Écrivez-moi.|Scrivimi.
 Back to sleep|Retour au lit|Torna a dormire
 The lab|Le labo|Il laboratorio
 The gallery|La galerie|La galleria
-Photos by Gio. Map data: Natural Earth.|Photos de Gio. Données cartographiques : Natural Earth.|Foto di Gio. Dati cartografici: Natural Earth.
+Poems and photos by Gio. Map data: Natural Earth.|Poèmes et photos de Gio. Données cartographiques : Natural Earth.|Poesie e foto di Gio. Dati cartografici: Natural Earth.
 Leave the lab|Quitter le labo|Esci dal laboratorio
 The lab.|Le labo.|Il laboratorio.
 Longer stories behind the work.|Les histoires derrière le travail, en plus long.|Le storie dietro il lavoro, più in dettaglio.
@@ -274,6 +274,35 @@ It delivered an inception report on the economic impact of transparency, clean d
 Open the index, an interactive app|Ouvrir l’indice, une application interactive|Apri l’indice, un’app interattiva
 Before that, Open Economics|Avant cela, Open Economics|Prima ancora, Open Economics
 Co-founder and president, 2021 to 2022. A team of 20+ students running conferences in Geneva on vaccine equity, global tax and China at the WTO.|Cofondation et présidence, 2021 à 2022. Une équipe de plus de 20 étudiants qui organisait à Genève des conférences sur l’équité vaccinale, la fiscalité mondiale et la Chine à l’OMC.|Cofondazione e presidenza, 2021-2022. Un gruppo di oltre 20 studenti che organizzava a Ginevra conferenze su equità vaccinale, fiscalità globale e la Cina all’OMC.
+Inspo|Inspo|Inspo
+Inspo.|Inspo.|Inspo.
+What goes in through the eyes, and what comes out of the mouth.|Ce qui entre par les yeux, et ce qui sort par la bouche.|Quello che entra dagli occhi, e quello che esce dalla bocca.
+Three artists|Trois artistes|Tre artisti
+Scribbles, loops and a lot of air.|Des gribouillis, des boucles et beaucoup d’air.|Scarabocchi, riccioli e tanta aria.
+Lumps with a personality.|Des bosses qui ont du caractère.|Bozzi con una personalità.
+Colours to stand in front of for a while.|Des couleurs devant lesquelles rester un moment.|Colori davanti a cui fermarsi un po’.
+See the real thing|Voir les vraies œuvres|Guarda le opere vere
+Pixel homage to Cy Twombly: red loops written over a cream wall|Hommage en pixels à Cy Twombly : des boucles rouges sur un mur crème|Omaggio in pixel a Cy Twombly: riccioli rossi su un muro color crema
+Pixel homage to Franz West: a lumpy pink sculpture wobbling on a plinth|Hommage en pixels à Franz West : une sculpture rose et bosselée qui oscille sur un socle|Omaggio in pixel a Franz West: una scultura rosa e bitorzoluta che oscilla su un piedistallo
+Pixel homage to Mark Rothko: soft fields of colour that slowly change|Hommage en pixels à Mark Rothko : des champs de couleur qui changent lentement|Omaggio in pixel a Mark Rothko: campi di colore sfumati che cambiano lentamente
+Vibes|Vibes|Vibes
+My Pinterest boards, redrawn in pixels.|Mes tableaux Pinterest, redessinés en pixels.|Le mie bacheche Pinterest, ridisegnate in pixel.
+Light & Art|Lumière et art|Luce e arte
+Light and crafts|Lumière et artisanat|Luce e artigianato
+Jungle House|Maison jungle|Casa giungla
+More plants than chairs|Plus de plantes que de chaises|Più piante che sedie
+Bikes, not cars|Des vélos, pas des voitures|Bici, non auto
+Two wheels are enough|Deux roues suffisent|Due ruote bastano
+A bit of an overkill|Un peu trop, peut-être|Forse un po’ troppo
+Gio recites a poem|Gio récite un poème|Gio recita una poesia
+Poems|Poèmes|Poesie
+Poems, out loud.|Poèmes, à voix haute.|Poesie, ad alta voce.
+Read it|Le lire|Leggila
+Read all the poems|Lire tous les poèmes|Leggi tutte le poesie
+Leave the poems|Quitter les poèmes|Esci dalle poesie
+The poems.|Les poèmes.|Le poesie.
+The poems|Les poèmes|Le poesie
+In English, with some Italian. New ones appear on|En anglais, avec un peu d’italien. Les nouveaux paraissent sur|In inglese, con un po’ di italiano. Quelle nuove escono su
 Leave the gallery|Quitter la galerie|Esci dalla galleria
 The gallery.|La galerie.|La galleria.
 Places, people and nature, from the last few years. Turn the sound on for the drums.|Des lieux, des gens et de la nature, ces dernières années. Mettez le son pour les tambours.|Luoghi, persone e natura, dagli ultimi anni. Accendi l’audio per i tamburi.

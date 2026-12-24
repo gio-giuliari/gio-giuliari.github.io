@@ -14,7 +14,7 @@
 </head>
 <body>
 <header class="nav"><nav aria-label="Main"><a class="brand" href="#wake" data-go="wake,0">GIO</a><ul>
-  <li><a href="#world" data-go="world,.036">Career</a></li><li><a href="#eyes" data-go="eyes,.29">Gallery</a></li><li><a href="#body" data-go="body,.086">Sport</a></li><li><a href="#contact">Contact</a></li>
+  <li><a href="#world" data-go="world,.036">Career</a></li><li><a href="#eyes" data-go="eyes,.29">Gallery</a></li><li><a href="#inspo">Inspo</a></li><li><a href="#body" data-go="body,.086">Sport</a></li><li class="opt"><a href="#contact">Contact</a></li>
   <li><select id="lang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="it">IT</option></select></li>
 </ul></nav></header>
 
@@ -98,7 +98,36 @@
     <a class="portal" href="#gallery"><canvas class="px door" data-tone="gallery" aria-hidden="true"></canvas><span class="pill">Open the gallery</span></a>
   </section>
 
-  <!-- 5. The body: hands, then legs. Timings match CAM in js/story.js -->
+  <!-- 5. Inspo: artists and moods drawn in js/inspo.js, then the poems -->
+  <section class="tile black" id="inspo" aria-label="Inspo"><div class="wide">
+    <h2 class="hero">Inspo.</h2><p class="lead">What goes in through the eyes, and what comes out of the mouth.</p>
+    <h3 class="display">Three artists</h3>
+    <div class="arts">
+      <figure class="art"><canvas class="px" data-inspo="twombly" role="img" aria-label="Pixel homage to Cy Twombly: red loops written over a cream wall"></canvas><figcaption><b>Cy Twombly</b><span>Scribbles, loops and a lot of air.</span><a href="https://cytwombly.org/">See the real thing</a></figcaption></figure>
+      <figure class="art"><canvas class="px" data-inspo="west" role="img" aria-label="Pixel homage to Franz West: a lumpy pink sculpture wobbling on a plinth"></canvas><figcaption><b>Franz West</b><span>Lumps with a personality.</span><a href="https://gagosian.com/artists/franz-west/">See the real thing</a></figcaption></figure>
+      <figure class="art"><canvas class="px" data-inspo="rothko" role="img" aria-label="Pixel homage to Mark Rothko: soft fields of colour that slowly change"></canvas><figcaption><b>Mark Rothko</b><span>Colours to stand in front of for a while.</span><a href="https://www.tate.org.uk/art/artists/mark-rothko-1875">See the real thing</a></figcaption></figure>
+    </div>
+    <h3 class="display">Vibes</h3><p>My Pinterest boards, redrawn in pixels.</p>
+    <div class="vibes">
+      <a class="vibe" href="https://it.pinterest.com/giovannigiuliar/light-art/"><canvas class="px" data-inspo="drapes" aria-hidden="true"></canvas><canvas class="px" data-inspo="corridor" aria-hidden="true"></canvas><b>Light &amp; Art</b><span>Light and crafts</span></a>
+      <a class="vibe" href="https://it.pinterest.com/giovannigiuliar/jungle-house/"><canvas class="px" data-inspo="lamp" aria-hidden="true"></canvas><canvas class="px" data-inspo="pool" aria-hidden="true"></canvas><b>Jungle House</b><span>More plants than chairs</span></a>
+      <a class="vibe" href="https://it.pinterest.com/giovannigiuliar/fck-cars/"><canvas class="px" data-inspo="flowers" aria-hidden="true"></canvas><canvas class="px" data-inspo="baobabs" aria-hidden="true"></canvas><b>Bikes, not cars</b><span>Two wheels are enough</span></a>
+      <a class="vibe" href="https://it.pinterest.com/giovannigiuliar/vibes/"><canvas class="px" data-inspo="disco" aria-hidden="true"></canvas><canvas class="px" data-inspo="cat" aria-hidden="true"></canvas><b>Vibes</b><span>A bit of an overkill</span></a>
+    </div>
+  </div></section>
+  <section class="film" id="mouth" style="--len:550" aria-label="Gio recites a poem"><div class="stage plum">
+    <div class="head" aria-hidden="true"></div>
+    <div class="panel side lines" lang="en" data-in=".18,.24,1.1,1.2"><p>I’m close to the sun</p><p>It is calm here</p><p>Light is billions of years old</p><p>It reminds me that darkness never was and never will be.</p></div>
+  </div></section>
+  <section class="tile plum" aria-label="Poems"><div class="wide"><h2 class="display">Poems, out loud.</h2><div class="cards poems">
+      <article class="card"><div><h3 lang="en">Substituting an inner tube in Dakar</h3><p lang="en">How can something easy be so complicated?<br>I observe the absurdity of it from my corner<br>Invisible but so easily recognizable<br>By the road, sand and people dance around her bike to the sound of loud prayers</p><a href="#poems-tube">Read it</a></div></article>
+      <article class="card"><div><h3 lang="en">Blue</h3><p lang="en">It’s 8pm as I let my things down,<br>Like taking off an elephant that has been sitting on my back all day.<br>Today has been quite a thing.</p><a href="#poems-blue">Read it</a></div></article>
+      <article class="card"><div><h3 lang="en">Nostalgia of a past I didn’t live</h3><p lang="en">Why do i miss a Version that never was?<br>hairstyles I’ve never rocked,<br>shoes my feet have never hugged,<br>countries I’ve never biked?</p><a href="#poems-nostalgia">Read it</a></div></article>
+    </div></div>
+    <a class="portal" href="#poems"><canvas class="px door" data-tone="poems" aria-hidden="true"></canvas><span class="pill">Read all the poems</span></a>
+  </section>
+
+  <!-- 6. The body: hands, then legs. Timings match CAM in js/story.js -->
   <section class="film" id="body" style="--len:2230" aria-label="The rest of Gio: tennis, water polo, triathlon and cycling"><div class="stage day">
     <canvas class="px map" role="img" aria-label="Gio plays tennis and water polo, swims, cycles and runs"></canvas>
     <div class="head" aria-hidden="true"></div>
@@ -115,8 +144,8 @@
 </main>
 
 <footer id="contact"><div class="wrap"><h2 class="display">Say hi.</h2><p class="lead"><a href="mailto:giovanni.giuliari@gmail.com">giovanni.giuliari@gmail.com</a></p>
-  <ul><li><a href="#lab">The lab</a></li><li><a href="#gallery">The gallery</a></li><li><a href="https://github.com/gio-giuliari">GitHub</a></li><li><a href="https://www.linkedin.com/in/giovannigiuliari/">LinkedIn</a></li></ul>
-  <small>Photos by Gio. Map data: Natural Earth.</small></div></footer>
+  <ul><li><a href="#lab">The lab</a></li><li><a href="#gallery">The gallery</a></li><li><a href="#poems">The poems</a></li><li><a href="https://github.com/gio-giuliari">GitHub</a></li><li><a href="https://www.linkedin.com/in/giovannigiuliari/">LinkedIn</a></li><li><a href="https://substack.com/@giovannigiuliari">Substack</a></li><li><a href="https://it.pinterest.com/giovannigiuliar/">Pinterest</a></li></ul>
+  <small>Poems and photos by Gio. Map data: Natural Earth.</small></div></footer>
 
 <!-- Rooms behind the portals -->
 <dialog class="room" id="room-lab" data-wipe="#0066cc" aria-labelledby="t-lab">
@@ -148,6 +177,26 @@
   <div class="wipe" aria-hidden="true"></div>
 </dialog>
 
+<dialog class="room" id="room-poems" data-wipe="#f29bb0" aria-labelledby="t-poems">
+  <div class="room-scroll plum">
+    <div class="room-bar"><b>GIO</b><button type="button" class="close" aria-label="Leave the poems">×</button></div>
+    <section class="tile plum"><div class="wrap">
+      <h2 class="hero" id="t-poems">The poems.</h2>
+      <p class="lead">In English, with some Italian. New ones appear on <a href="https://substack.com/@giovannigiuliari">Substack</a>.</p>
+    </div></section>
+    <section class="tile plum"><div class="wrap verses" lang="en">
+      <article id="poems-tube"><h3>Substituting an inner tube in Dakar</h3><p><span>How can something easy be so complicated?</span><span>I observe the absurdity of it from my corner</span><span>Invisible but so easily recognizable</span><span>By the road, sand and people dance around her bike to the sound of loud prayers</span><span>A trance interrupted only by the passing of motorbikes demanding their thin attention</span><span>I find myself joining the flow</span><span>Knees on the ground, a thick layer of lubricant covers my hands</span><span>In that moment I feel like I was always meant to do this, be here</span><span>The mechanics pay their respects to the little art I gathered through poverty in Geneva.</span><span>I’m invited to sit on a jerrycan for tea as they pour water and dry soap to cleanse my skin,</span><span>The shot is overly sweet matching their smile</span><span>They ask for my name and how I am in a language I don’t recognize</span><span>Yet another barrier shaping this side of reality</span><span>a few words suffice for now</span><span>But I will be back</span><span>I will need to</span><span>Because I leave carrying the bike by hand</span></p></article>
+      <article id="poems-blue"><h3>Blue</h3><p><span>It’s 8pm as I let my things down,</span><span>Like taking off an elephant that has been sitting on my back all day.</span><span>Today has been quite a thing.</span><span>It started as blue as it gets, some green here and there over the morning. I saw yellow once, that was cool.</span><span>The day got red by lunchtime, ohhh that was intense, some friends brought violet in my life. Thank God they took that blue off.</span><span>Now it’s 8pm and I’m heavy but not blue anymore,</span><span>just exhausted on the spectrum.</span></p></article>
+      <article><h3>How I would like to feel right now</h3><p><span>I’m feeling close to the sun</span><span>Days are as long as childhood</span><span>Warmth penetrates each future of my body.</span><span>I finally feel whole</span><span>Connected to the energy that lives, breathes, sleeps.</span><span>I’m close to the sun</span><span>It is calm here</span><span>Light is billions of years old</span><span>It reminds me that darkness never was and never will be.</span><span>I confront myself with mortality</span><span>but my body is able and my mind free</span><span>So death brings no fear</span><span>I’m one with the sun</span><span>My tears evaporate and become just another piece of me.</span></p></article>
+      <article id="poems-nostalgia"><h3>Nostalgia of a past I didn’t live</h3><p><span>Why do i miss a Version that never was?</span><span>hairstyles I’ve never rocked,</span><span>shoes my feet have never hugged,</span><span>countries I’ve never biked?</span><span>Music does that for me</span><span>Press play</span><span>and that hair feels the dryer’s warmth</span><span>those shoes fit so well</span><span>my unicycle is shining and red.</span><span>I fly through town screaming Hey Jude</span><span>while trumpets make mum’s jelly cake jiggle</span><span>It makes so much sense</span><span>Press pause</span><span>I’m back</span><span>but not the same</span></p></article>
+      <article><h3><span lang="fr">Racconte-moi de ton enfance</span></h3><p><span>I fill in the holes that I carved myself</span><span>While the grass hugs me deep</span><span>Dad’s fine lines jump a little higher as he calls me back inside for dinner</span><span>In that moment</span><span>I exhale weakness</span><span>And I breath in the excitement to live</span><span>That carries me through the next, infinite game</span></p></article>
+      <article><h3>Sometimes I’m able</h3><p><span>I communicate with passion today</span><span>I go word for word with how I feel</span><span>Each petal of the purple blossom of my emotions</span><span>Timidly opens after a frozen winter</span><span>I communicate with clarity today</span><span>Filters lifted turn blue by million shades</span><span>A fresh breeze brought by sun and rest</span></p></article>
+      <article><h3>Main Character spotted in Dakar</h3><p lang="it"><span>Giubbottino giallo,</span><span>fake zaino Supreme,</span><span>Ciabatte con matching calzino nero,</span><span>capellino bianco con cuffie overear,</span><span>in mezzo al deadly traffic su un Temu a pedali.</span><span>Il tutto con 30 gradi</span></p></article>
+    </div></section>
+  </div>
+  <div class="wipe" aria-hidden="true"></div>
+</dialog>
+
 <div class="wipe" id="wipe" aria-hidden="true"></div>
 
 <script src="js/sprites.js"></script>
@@ -158,6 +207,7 @@
 <script src="js/story.js"></script>
 <script src="js/portals.js"></script>
 <script src="js/tour.js"></script>
+<script src="js/inspo.js"></script>
 <!-- last, so the first picture never waits for the network. Only the portal wipes use it -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 </body>
