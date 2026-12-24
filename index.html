@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gio</title>
+<link rel="icon" href="icon.png">
+<meta name="description" content="Gio, humanitarian economic analyst. A portfolio you scroll through.">
+<meta property="og:title" content="Gio"><meta property="og:description" content="Humanitarian economist, mostly on the move. Scroll to wake Gio up."><meta property="og:type" content="website"><meta property="og:url" content="https://gio-giuliari.github.io/"><meta property="og:image" content="https://gio-giuliari.github.io/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pixelify+Sans:wght@400;600&family=Silkscreen:wght@700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="nav"><nav aria-label="Main"><a class="brand" href="#wake" data-go="wake,0">GIO</a><ul>
+  <li><a href="#world" data-go="world,.036">Career</a></li><li><a href="#eyes" data-go="eyes,.29">Gallery</a></li><li><a href="#body" data-go="body,.086">Sport</a></li><li><a href="#contact">Contact</a></li>
+  <li><select id="lang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="it">IT</option></select></li>
+</ul></nav></header>
+
+<main>
+  <!-- 1. The head: asleep, awake, taken apart -->
+  <section class="film" id="wake" style="--len:850" aria-label="Gio wakes up"><div class="stage night">
+    <div class="stars" aria-hidden="true"></div>
+    <h1 class="giant">GIO</h1>
+    <div class="head" role="img" aria-label="Gio’s head, a pixel-art character with ginger hair"></div>
+    <div class="panel awake" data-in=".21,.26,.34,.38"><h2 class="hero">Gio. Now awake.</h2><p class="lead">Humanitarian economist, mostly on the move.</p></div>
+    <div class="panel side" data-in=".55,.58,.67,.7"><h2 class="hero">What’s inside.</h2><p class="lead">Six years of humanitarian and development work.</p><ul><li><b>Humanitarian analysis</b>, IMPACT Initiatives</li><li><b>Economic research</b>, OECD and World Bank</li><li><b>International economics and development</b>, IHEID Geneva</li></ul></div>
+    <div class="panel side" data-in=".7,.73,.83,.86"><h2 class="hero">What it makes.</h2><p class="lead">Data for a good purpose.</p><ul><li><b>Analysis</b> of humanitarian situations and needs</li><li><b>Applications and maps</b> for headquarters, Sudan, Mali and the Central African Republic</li><li><b>Humanitarian assessments</b>, led across West and Central Africa</li></ul></div>
+    <p class="hint">Scroll to wake Gio up<i aria-hidden="true"></i></p>
+  </div></section>
+
+  <!-- 2. The career globe. Order must match STOPS in js/story.js -->
+  <section class="film" id="world" style="--len:2280" aria-label="Career, on a spinning globe"><div class="stage night">
+    <div class="stars" aria-hidden="true"></div>
+    <canvas class="px map" aria-hidden="true"></canvas><div class="pins" aria-hidden="true"></div>
+    <article class="panel note" data-in="0,0,0,0"><span>2016 to 2019</span><h2 class="display">Venice</h2><p><b>Bachelor’s in economics and management, Ca’ Foscari.</b> Graduated 110/110 cum laude, with a few detours along the way.</p></article>
+    <article class="panel note" data-in="0,0,0,0"><span>Bachelor’s, spring 2018</span><h2 class="display">Paris</h2><p><b>Erasmus at Paris-Saclay.</b> A term of mathematics and macroeconomics, entirely in French.</p></article>
+    <article class="panel note" data-in="0,0,0,0"><span>Bachelor’s, July 2018</span><h2 class="display">Beijing</h2><p><b>Tsinghua University.</b> A full scholarship for an entrepreneurship course, and the winning final project.</p></article>
+    <article class="panel note" data-in="0,0,0,0"><span>Bachelor’s, August 2018</span><h2 class="display">Copenhagen</h2><p><b>Summer course at the University of Copenhagen.</b> Master’s-level behavioural and experimental economics, with lab experiments to analyse.</p></article>
+    <article class="panel note" data-in="0,0,0,0"><span>Bachelor’s, spring 2019</span><h2 class="display">Zurich</h2><p><b>Exchange at the University of Zurich.</b> Behavioural economics and entrepreneurship, on a Swiss grant.</p></article>
+    <article class="panel note" data-in="0,0,0,0"><span>2020 to 2022</span><h2 class="display">Geneva</h2><p><b>Master’s in international economics and development, IHEID.</b> With a thesis on data transparency in emerging economies. On the side, consulting for the OECD and the World Bank.</p></article>
+    <article class="panel note mile" data-in="0,0,0,0"><span>Milestone, September 2022</span><h2 class="display">IMPACT Initiatives</h2><p><b>Joined as a research officer, based in Geneva.</b> From economics to humanitarian crises.</p></article>
+    <article class="panel note" data-in="0,0,0,0"><span>2022 to 2023</span><h2 class="display">Amman</h2><p><b>Research officer, IMPACT Initiatives.</b> Based in Geneva, with a trip to Amman for the response to the 2023 Syria earthquake. Remote support for Somalia and Syria.</p></article>
+    <article class="panel note" data-in="0,0,0,0"><span>2023 to 2025</span><h2 class="display">Geneva, again</h2><p><b>Senior humanitarian economic analyst, IMPACT Initiatives.</b> Global lead for economic analysis. Built the first organisation-wide API for historical market data, and did a project with Afghanistan.</p></article>
+    <article class="panel note" data-in="0,0,0,0"><span>Aug to Nov 2025</span><h2 class="display">Uganda, for Sudan</h2><p><b>Senior analyst, IMPACT Initiatives.</b> Based in Uganda, leading the Acute Needs Assessment for Sudan and mapping the localities at risk of excess mortality.</p></article>
+    <article class="panel note" data-in="0,0,0,0"><span>April 2026 to now</span><h2 class="display">Senegal</h2><p><b>Senior regional research officer, IMPACT Initiatives.</b> Improving the quality of research and building the skills of country missions across western and central Africa.</p></article>
+    <article class="panel note" data-in="0,0,0,0"><span>The region</span><h2 class="display"><i id="count">12 countries</i></h2><p><b>Western and central Africa,</b> from Mauritania to the Democratic Republic of the Congo.</p></article>
+    <article class="panel note" data-in="0,0,0,0"><span>2026, on the road</span><h2 class="display">Out from Senegal</h2><p><b>In the Central African Republic and Mali,</b> with remote surge support for Chad and Benin.</p></article>
+    <article class="panel note" data-in="0,0,0,0"><span>So far</span><h2 class="display">The whole map</h2><p class="key"><span><i></i> Been there</span> <span><i class="work"></i> Supported remotely</span></p></article>
+  </div></section>
+
+  <!-- 3. Work, in full -->
+  <section class="tile black" aria-label="Career"><div class="wrap" id="career">
+    <h2 class="display">Career</h2><p class="lead">The same trip, newest first.</p>
+    <ol class="steps">
+      <li><span>Apr 2026 to now</span><h3>Senior regional research officer, IMPACT Initiatives</h3><p>From Senegal, I work with country teams across twelve countries of western and central Africa. I help them make their research more reliable, and do capacity building in research methods, data analysis and reporting. So far that has meant trips to the Central African Republic and Mali, and remote support for Chad and Benin.</p><ul><li><b>Where cash aid can work.</b> A study of the Central African Republic with the World Food Programme and the Cash Working Group, rating each area for aid groups deciding between cash and goods. <a href="https://reliefweb.int/report/central-african-republic/rca-gtcash-note-methodologique-conjointe-analyse-de-faisabilite-des-transferts-monetaires">Read the study</a></li><li><b>A market survey that analyses itself.</b> My dashboard takes the Central African Republic’s monthly price survey from raw answers to finished results, with no code. Mali is next. <a href="https://github.com/gio-giuliari/RCA-JMMI-Dashboard">See it on GitHub</a></li></ul></li>
+      <li><span>Aug to Nov 2025</span><h3>Senior analyst, IMPACT Initiatives</h3><p>Where in Sudan are people most at risk of dying because food, water and health care have broken down? From Uganda, I led the analysis that tried to answer that: bringing together data on needs and conflict, agreeing with colleagues on what it showed, and presenting it to partners.</p><ul><li><b>A map of the places at highest risk,</b> with a report and factsheet. Sudan is also part of the global results. <a href="https://reliefweb.int/report/world/2025-acute-needs-analysis-global-key-findings-january-2026">Read the global findings</a></li><li><b>An app that speeds up the analysis.</b> I created it to automate data processing and data visualisation.</li></ul></li>
+      <li><span>Jul 2023 to May 2025</span><h3>Senior humanitarian economic analyst, IMPACT Initiatives</h3><p>In a crisis, the price of food and water decides what a family can afford. As global lead for economic analysis, based in Geneva, I worked on how the organisation collects, stores and reads those prices, and helped country offices with their own analysis, including a project with Afghanistan.</p><ul><li><b>The first shared home for its market data.</b> An API that opens up years of prices to aid workers, researchers and students. <a href="https://impact-initiatives.shinyapps.io/JMMI-API-Dashboard/">See the documentation</a></li><li><b>One way of working.</b> I drafted the guidelines for collecting market data, now used worldwide, and the memo that sets the standard for economic analysis.</li></ul></li>
+      <li><span>Sep 2022 to Jul 2023</span><h3>Research officer, IMPACT Initiatives <em>Joined IMPACT</em></h3><p>I reviewed and analysed assessments from more than 20 countries in crisis, based in Geneva. When the earthquakes hit Türkiye and Syria in February 2023, I joined the response and travelled to Amman.</p><ul><li><b>North-west Syria after the earthquake.</b> Tracking where people had fled, what they needed, and whether markets could still supply them. <a href="https://reach-info.org/syr/earthquake2023/">Open the dashboard</a></li><li><b>Somalia’s Humanitarian Needs Overview.</b> Data and drafting, done remotely, for the document that sets out who needs help and where.</li></ul></li>
+      <li><span>Mar to Sep 2022</span><h3>Economic consultant, World Bank</h3><p>An algorithm was matching the same firms across two large trade datasets. I checked where it got them wrong and proposed the corrections that improved it.</p></li>
+      <li><span>Sep 2021 to Sep 2022</span><h3>Economic consultant, OECD</h3><p>Does it pay for a government to be open? I led the project that put numbers on the question, “The Macroeconomic Impact of Open Government”, from the economic modelling to the final report and dashboard. <a href="https://giovannigiuliari.shinyapps.io/Open_Government_Index/">Open the app</a></p></li>
+      <li><span>2020 to 2022</span><h3>Master’s in international economics and development, IHEID Geneva</h3><p>Thesis: “Data Transparency and Resilience in Emerging Economies”.</p></li>
+      <li><span>2016 to 2019</span><h3>Bachelor’s in economics and management, Ca’ Foscari Venice</h3><p>Graduated with honours. Exchanges in Paris and Zurich, and summer courses in Beijing and Copenhagen.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="tile dark" aria-label="Projects and skills">
+    <div class="wide shelf-head" id="projects"><h2 class="display">Projects</h2><p class="swipe" id="swipe" aria-hidden="true">Scroll<i></i></p><div class="arrows"><button type="button" id="cards-prev" aria-label="Previous project">‹</button><button type="button" id="cards-next" aria-label="Next project">›</button></div></div>
+    <div class="cards row" id="cards" tabindex="0" role="region" aria-label="Projects, scroll sideways">
+      <article class="card"><canvas class="px" data-scene="market" data-seed="4" aria-hidden="true"></canvas><div><span>2023 to 2025</span><h3>Market data API</h3><p>Years of market prices from crisis zones, standardized, in one place for the first time.</p><a href="#lab-api">See it in the lab</a></div></article>
+      <article class="card"><canvas class="px" data-land="19,6.6,20.8,190" aria-hidden="true"></canvas><div><span>November 2026</span><h3>Cash feasibility, Central African Republic</h3><p>Where can people be helped with cash? A joint study with the World Food Programme and the Cash Working Group.</p><a href="#lab-cash">See it in the lab</a></div></article>
+      <article class="card"><canvas class="px" data-scene="dashboard" data-seed="3" aria-hidden="true"></canvas><div><span>2026</span><h3>Market dashboards</h3><p>From raw survey to finished analysis in a browser, no code needed.</p><a href="#lab-dashboards">See it in the lab</a></div></article>
+      <article class="card"><canvas class="px" data-land="16,15.6,30,150" aria-hidden="true"></canvas><div><span>2025</span><h3>Acute needs, Sudan and worldwide</h3><p>Where people are most at risk of dying because basic services have broken down.</p><a href="#lab-needs">See it in the lab</a></div></article>
+      <article class="card"><canvas class="px" data-land="24,35,38.5,330" aria-hidden="true"></canvas><div><span>2023</span><h3>After the earthquake, north-west Syria</h3><p>Two rapid assessments: what people needed, and whether markets still worked.</p><a href="#lab-syria">See it in the lab</a></div></article>
+      <article class="card"><canvas class="px" data-scene="parliament" data-seed="9" aria-hidden="true"></canvas><div><span>2021 to 2022</span><h3>Open Government Index</h3><p>Does transparency pay off? An economic answer, with a dashboard.</p><a href="#lab-opengov">See it in the lab</a></div></article>
+    </div>
+    <div class="wide skills" id="skills"><div><h2 class="display">Tools</h2><ul class="bars">
+      <li><b>R and Stata</b><i style="--v:10"></i><span>Expert</span></li><li><b>Kobo</b><i style="--v:10"></i><span>Expert</span></li><li><b>LaTeX, Office</b><i style="--v:8"></i><span>Advanced</span></li><li><b>Python, Power BI</b><i style="--v:6"></i><span>Independent</span></li>
+    </ul></div><div><h2 class="display">Languages</h2><ul class="bars">
+      <li><b>Italian</b><i style="--v:10"></i><span>Native</span></li><li><b>English</b><i style="--v:9"></i><span>Proficient</span></li><li><b>French</b><i style="--v:9"></i><span>Proficient</span></li><li><b>Spanish</b><i style="--v:3"></i><span>Elementary</span></li>
+    </ul></div></div>
+    <a class="portal" href="#lab"><canvas class="px door" data-tone="lab" aria-hidden="true"></canvas><span class="pill">Enter the lab</span></a>
+  </section>
+
+  <!-- 4. Eyes -->
+  <section class="film" id="eyes" style="--len:850" aria-label="Photos, reflected in Gio’s eyes"><div class="stage day">
+    <div class="head" aria-hidden="true"></div>
+    <div class="panel note caption" data-in=".2,.25,.82,.86"><h2 class="display">Through my eyes</h2><p id="cap">A village on a ridge, Cape Verde</p></div>
+  </div></section>
+  <section class="tile ink" aria-label="Gallery">
+    <div class="wide shelf-head">
+      <div class="chips" role="group" aria-label="Filter photos"><button type="button" data-f="all" aria-pressed="true">Everything</button><button type="button" data-f="places" aria-pressed="false">Places</button><button type="button" data-f="people" aria-pressed="false">People</button><button type="button" data-f="nature" aria-pressed="false">Nature</button></div>
+      <p class="swipe" id="swipe-shots" aria-hidden="true">Scroll<i></i></p>
+      <div class="arrows"><button type="button" id="prev" aria-label="Previous photo">‹</button><button type="button" id="next" aria-label="Next photo">›</button></div>
+    </div>
+    <div class="shots" id="shots" tabindex="0" role="region" aria-label="Photos, scroll sideways"></div>
+    <a class="portal" href="#gallery"><canvas class="px door" data-tone="gallery" aria-hidden="true"></canvas><span class="pill">Open the gallery</span></a>
+  </section>
+
+  <!-- 5. The body: hands, then legs. Timings match CAM in js/story.js -->
+  <section class="film" id="body" style="--len:2230" aria-label="The rest of Gio: tennis, water polo, triathlon and cycling"><div class="stage day">
+    <canvas class="px map" role="img" aria-label="Gio plays tennis and water polo, swims, cycles and runs"></canvas>
+    <div class="head" aria-hidden="true"></div>
+    <div class="panel note" data-in=".05,.065,.1,.115"><h2 class="display">The rest of me</h2><p>There is a body attached.</p></div>
+    <div class="panel note" data-in="0.15,0.165,0.265,0.28"><h2 class="display">Hands that play tennis</h2><p>Fifteen, love.</p></div>
+    <div class="panel note" data-in="0.29,0.305,0.335,0.35"><h2 class="display">Then the legs</h2><p>In the water, on the bike, on the road.</p></div>
+    <div class="panel note" data-in="0.37,0.385,0.45,0.465"><h2 class="display">Water polo</h2><p>Played in Italy’s third division, and in four national finals with the under-15s and under-17s. Also refereed junior and senior matches.</p></div>
+    <div class="panel note" data-in="0.47,0.485,0.545,0.56"><span>Triathlon, 1 of 3</span><h2 class="display">Swim</h2><p><b>3rd</b> in the Tour de l’Île de Ngor, 2.3 km.<br><b>5th</b> among seniors in the Traversée Dakar-Gorée, 5 km. Both in Senegal.</p></div>
+    <div class="panel note" data-in="0.565,0.58,0.69,0.705"><span>Triathlon, 2 of 3</span><h2 class="display">Bike</h2><p>On a pink Canyon Grizl 7 eTap, now with Bikee, a cycling group in Dakar.</p><p><b>Bikepacking:</b> Geneva to Turin, Geneva to the Swiss Alps in Valais, and Padua to Slovenia and Austria.</p></div>
+    <div class="panel note" data-in="0.715,0.73,0.775,0.79"><span>Triathlon, 3 of 3</span><h2 class="display">Run</h2><p>Five half marathons, in Vicenza and Geneva.</p><p><b>1h31</b> best half marathon.<br><b>19:01</b> best 5 km.</p></div>
+    <div class="panel note" data-in="0.795,0.81,0.875,0.89"><span>All three together</span><h2 class="display">Triathlon</h2><p><b>2h45</b> at the Geneva Olympic triathlon.<br><b>5h34</b> at the Geneva Half Ironman.</p></div>
+    <div class="panel note" data-in="0.9,0.913,1.07,1.17"><h2 class="display">That’s me, for today</h2><p>Time for bed.</p><p class="ctas"><a class="pill" href="#contact">Say hi</a><a class="pill ghost" href="#wake" data-go="wake,0">Back to sleep</a></p></div>
+  </div></section>
+</main>
+
+<footer id="contact"><div class="wrap"><h2 class="display">Say hi.</h2><p class="lead"><a href="mailto:giovanni.giuliari@gmail.com">giovanni.giuliari@gmail.com</a></p>
+  <ul><li><a href="#lab">The lab</a></li><li><a href="#gallery">The gallery</a></li><li><a href="https://github.com/gio-giuliari">GitHub</a></li><li><a href="https://www.linkedin.com/in/giovannigiuliari/">LinkedIn</a></li></ul>
+  <small>Photos by Gio. Map data: Natural Earth.</small></div></footer>
+
+<!-- Rooms behind the portals -->
+<dialog class="room" id="room-lab" data-wipe="#0066cc" aria-labelledby="t-lab">
+  <div class="room-scroll ink">
+    <div class="room-bar"><b>GIO</b><button type="button" class="close" aria-label="Leave the lab">×</button></div>
+    <section class="tile ink"><div class="wrap"><h2 class="hero" id="t-lab">The lab.</h2><p class="lead">Longer stories behind the work.</p></div></section>
+    <section class="tile dark" id="lab-api"><div class="wrap case"><canvas class="px" data-scene="market" data-seed="4" aria-hidden="true"></canvas><div><h3 class="display">Market data API</h3><p>IMPACT Initiatives, 2023 to 2025. The first organisation-wide API holding historical market data, open to aid workers, researchers and students.</p><p>It came with collection guidelines, now implemented globally, and a memo that set the standard for economic analysis across the organisation.</p><ul class="docs"><li><a href="https://impact-initiatives.shinyapps.io/JMMI-API-Dashboard/">API documentation and dashboard</a></li></ul></div></div></section>
+    <section class="tile black" id="lab-cash"><div class="wrap case"><canvas class="px" data-land="19,6.6,20.8,190" aria-hidden="true"></canvas><div><h3 class="display">Cash feasibility, Central African Republic</h3><p>November 2026. A joint publication by IMPACT Initiatives, the World Food Programme (WFP) and the Cash Working Group of the Central African Republic.</p><p>It looks at where aid can be given as cash, and at the conditions, limits and risks. Each sub-prefecture is rated, from very favourable to very low feasibility, using market data, household needs and interviews with aid groups and payment providers.</p><p>The documents are in French.</p><ul class="docs"><li><a href="https://reliefweb.int/attachments/083c4ec0-42ef-4ab1-858f-56b4af472637/Brief_%C3%A9tude%20de%20faisabilit%C3%A9%20du%20cash_oct26_v3.pdf">Key findings brief</a></li><li><a href="https://reliefweb.int/map/central-african-republic/gtcash-rca-cartographie-de-faisabilite-des-transferts-monetaires">Mapped results</a></li><li><a href="https://reliefweb.int/report/central-african-republic/rca-gtcash-note-methodologique-conjointe-analyse-de-faisabilite-des-transferts-monetaires">Methodology note</a></li><li><a href="https://repository.impact-initiatives.org/document/impact/da28b104/REACH_CAR_ToR_CashFeasibilityAssessment_July2026.pdf">Terms of reference</a></li></ul></div></div></section>
+    <section class="tile dark" id="lab-dashboards"><div class="wrap case"><canvas class="px" data-scene="dashboard" data-seed="3" aria-hidden="true"></canvas><div><h3 class="display">Market dashboards</h3><p>2026, for IMPACT Initiatives. An R Shiny app that runs the whole monthly market survey for the Central African Republic: daily checks, cleaning, then prices, the cost of a basic basket and how well markets work. Teams upload their files and download the results.</p><p>A version for Mali is built and being prepared for use.</p><p><a href="https://github.com/gio-giuliari/RCA-JMMI-Dashboard">Central African Republic, on GitHub</a><br><a href="https://github.com/gio-giuliari/MLI-JMMI-Dashboard">Mali, on GitHub</a></p></div></div></section>
+    <section class="tile black" id="lab-needs"><div class="wrap case"><canvas class="px" data-land="16,15.6,30,150" aria-hidden="true"></canvas><div><h3 class="display">Acute needs, Sudan and worldwide</h3><p>IMPACT Initiatives, 2025, from Uganda. Lead of the Acute Needs Assessment for Sudan: gathering data on needs and conflict, agreeing what it means, and presenting it to partners.</p><p>The results were datasets and maps of localities at risk of excess mortality, a factsheet, a report, and an app that automates data processing and visualisation, to speed up the analysis.</p><p>Sudan is one of 19 crises in the global Acute Needs Analysis, which found places at risk of excess mortality in eight of them.</p><ul class="docs"><li><a href="https://reliefweb.int/report/world/2025-acute-needs-analysis-global-key-findings-january-2026">Global key findings, with Sudan</a></li></ul></div></div></section>
+    <section class="tile dark" id="lab-syria"><div class="wrap case"><canvas class="px" data-land="24,35,38.5,330" aria-hidden="true"></canvas><div><h3 class="display">After the earthquake, north-west Syria</h3><p>IMPACT Initiatives, 2023. Two rapid assessments after the earthquakes of 6 February.</p><p><b>Needs:</b> what people lacked, in 754 communities. <b>Markets:</b> whether shops could still supply them, from almost 3,400 vendors in 375 communities, to help decide if aid could be given as cash.</p><ul class="docs"><li><a href="https://reach-info.org/syr/earthquake2023/">Dashboard for both assessments</a></li><li><a href="https://repository.impact-initiatives.org/document/reach/4a432aaf/REACH_NWS-NGO-Forum_Earthquake_RNA_Situation-Overview_15-February-2023.pdf">Factsheet, needs</a></li><li><a href="https://repository.impact-initiatives.org/document/repository/dda9f5f2/SYR2302_JRAM_NWS_SO_Feb2023-3.pdf">Factsheet, markets</a></li><li><a href="https://reliefweb.int/report/syrian-arab-republic/research-terms-reference-northwest-syria-joint-rapid-assessment-markets-nws-jram-syr2302-april-2023-version-1">Terms of reference, markets</a></li><li><a href="https://www.impact-initiatives.org/stories/turkiye-and-syria-emergency-response-activated-following-two-powerful-earthquakes/">The response, day by day</a></li></ul></div></div></section>
+    <section class="tile black" id="lab-opengov"><div class="wrap case"><canvas class="px" data-scene="parliament" data-seed="9" aria-hidden="true"></canvas><div><h3 class="display">Open Government Index</h3><p>OECD, 2021 to 2022. Lead of “The Macroeconomic Impact of Open Government”, with econometric modelling in R and Stata.</p><p>It delivered an inception report on the economic impact of transparency, clean data for the index, and a final report with an R Shiny dashboard.</p><ul class="docs"><li><a href="https://giovannigiuliari.shinyapps.io/Open_Government_Index/">Open the index, an interactive app</a></li></ul></div></div></section>
+    <section class="tile dark"><div class="wrap"><h3 class="display">Before that, Open Economics</h3><p class="lead">Co-founder and president, 2021 to 2022. A team of 20+ students running conferences in Geneva on vaccine equity, global tax and China at the WTO.</p></div></section>
+  </div>
+  <div class="wipe" aria-hidden="true"></div>
+</dialog>
+
+<dialog class="room" id="room-gallery" data-wipe="#e2662a" aria-labelledby="t-gallery">
+  <div class="room-scroll ink">
+    <div class="room-bar"><b>GIO</b><button type="button" class="close" aria-label="Leave the gallery">×</button></div>
+    <section class="tile ink"><div class="wide">
+      <h2 class="hero" id="t-gallery">The gallery.</h2>
+      <p class="lead">Places, people and nature, from the last few years. Turn the sound on for the drums.</p>
+      <div class="tour"><div id="tour"><canvas class="px" id="tour-map" role="img" aria-label="Globe with the places in the photos"></canvas><div id="tour-ring"></div></div>
+        <div class="tour-bar"><button type="button" id="tour-prev" aria-label="Previous place">‹</button><p id="tour-place"></p><button type="button" id="tour-next" aria-label="Next place">›</button><button type="button" id="tour-play"></button></div></div>
+      <div class="wall"></div>
+    </div></section>
+  </div>
+  <div class="wipe" aria-hidden="true"></div>
+</dialog>
+
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<script src="js/sprites.js"></script>
+<script src="js/world.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/story.js"></script>
+<script src="js/portals.js"></script>
+<script src="js/tour.js"></script>
+<!-- last, so the first picture never waits for the network. Only the portal wipes use it -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</body>
+</html>
