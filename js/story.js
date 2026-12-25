@@ -206,8 +206,8 @@
       const left = Math.round((1 - k) * w), pose = POSE[now], moving = calm ? 1 : tick;
       let fr = 0;
       if (now === 1) { /* a rally: the ball leaves the racket, crosses the net, comes back */
-        const q = wrap(p * 60 + (calm ? 0 : tick * .055), 1), out = q < .5 ? q * 2 : 2 - q * 2, bx = gx + 27 + out * (w - gx), by = gy - 30 - Math.sin(out * Math.PI) * 15 + out * 8;
-        fr = q < .16 ? 3 + Math.round(q * 25) : q > .86 ? Math.round((q - .86) * 20) : 0; if (pos > .9 && pos < 1.1) { R(bx - 2, by - 1, 5, 3, '#2b1d1a'); R(bx - 1, by - 2, 3, 5, '#2b1d1a'); R(bx - 1, by - 1, 3, 3, '#dff24a'); }
+        const q = wrap(p * 14 + (calm ? 0 : tick * .024), 1), out = q < .5 ? q * 2 : 2 - q * 2, bx = gx + 27 + out * (w - gx), by = gy - 30 - Math.sin(out * Math.PI) * 15 + out * 8;
+        fr = Math.round(2 * (q < .2 ? 3 + q * 20 : q < .55 ? 7 - (q - .2) * 20 : q > .75 ? (q - .75) * 12 : 0)) / 2; if (pos > .9 && pos < 1.1) { R(bx - 2, by - 1, 5, 3, '#2b1d1a'); R(bx - 1, by - 2, 3, 5, '#2b1d1a'); R(bx - 1, by - 1, 3, 3, '#dff24a'); }
       }
       if (now === 2) { /* wind up, throw, goal */
         const q = wrap(p * 40 + (calm ? .55 : tick * .04), 1), t = seg(q, .4, .72), a = gx + 21, b = gy - 24; fr = q < .3 ? 0 : q < .5 ? Math.round((q - .3) * 35) : q < .85 ? 7 : 5;
