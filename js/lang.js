@@ -205,7 +205,7 @@ Gio plays tennis and water polo, swims, cycles and runs|Gio joue au tennis et au
 The rest of me|Le reste de moi|Il resto di me
 There is a body attached.|Il y a un corps en dessous.|C’è anche un corpo attaccato.
 Hands that play tennis|Des mains qui jouent au tennis|Mani che giocano a tennis
-Fifteen, love.|Quinze, zéro.|Quindici a zero.
+At Club Olympique Dakar, with coach Ousmane.|Au Club Olympique Dakar, avec le coach Ousmane.|Al Club Olympique Dakar, con il coach Ousmane.
 Then the legs|Puis les jambes|Poi le gambe
 In the water, on the bike, on the road.|Dans l’eau, à vélo, sur la route.|In acqua, in bici, su strada.
 Water polo|Water-polo|Pallanuoto
