@@ -94,7 +94,8 @@
   /* ---------- the mixing desk: a room to echo in, a limiter, the volume ---------- */
   const chain = a => {
     const mix = a.createGain(), room = a.createConvolver(), lim = a.createDynamicsCompressor(), gain = a.createGain(), L = Math.floor(a.sampleRate * 2.6), b = a.createBuffer(2, L, a.sampleRate);
-    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < L; i++) { y += (Math.random() * 2 - 1 - y) * (.75 - .6 * i / L); d[i] = y * Math.pow(1 - i / L, 3); } } room.buffer = b; lim.threshold.value = -10; lim.ratio.value = 5; gain.gain.value = 0; room.connect(mix); mix.connect(lim).connect(gain).connect(a.destination); return { mix, room, gain };
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < L; i++) { y += (Math.random() * 2 - 1 - y) * (.75 - .6 * i / L); d[i] = y * Math.pow(1 - i / L, 3); } } room.buffer = b; lim.threshold.value = -10; lim.ratio.value = 5; gain.gain.value = 0; room.connect(mix); const top = a.createWaveShaper(); top.curve = Float32Array.from({ length: 2049 }, (_, i) => { const x = i / 1024 - 1, u = Math.abs(x); return Math.sign(x) * (u < .6 ? u : .6 + .35 * Math.tanh((u - .6) / .35)); }); // a soft ceiling, so that nothing crackles
+    mix.connect(lim).connect(gain).connect(top).connect(a.destination); return { mix, room, gain };
   };
   /* the conductor keeps the beat. A new section comes in on the half bar and blends with the old one for a bar and a half:
      both follow the new chords meanwhile, the speed slides, and the melody carries on in the new instrument */
