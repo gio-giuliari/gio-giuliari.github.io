@@ -64,9 +64,12 @@
     desk: { bpm: 86, chords: ['C', 'Em', 'F', 'G'], room: .18, gain: .9, write(s, p, c) {
       const g = c.up(60, 3), i = '0.1.2.10.1.2.0.1'[s]; if (i !== '.') p('muted', g[+i], 2, .3); if (s === 0) c.up(50, 4).forEach((n, j) => p('clean', n, 14, .1, j * .03)); if (s === 0 || s === 7 || s === 10) p('bass', c.root(33), 2.5, .22); c.lead((m, l) => p('clean', m, l * 1.5, .17)); if (s % 2 === 0) p('shaker', 0, 1, s % 4 === 2 ? .08 : .04);
     } },
-    /* gallery, after Frank Ocean: slow, warm electric piano chords, a deep bass, a lazy rim shot */
-    sea: { bpm: 76, chords: ['F', 'Em', 'Dm', 'C'], room: .3, gain: 1, write(s, p, c) {
-      const late = s % 2 ? .03 : 0; if (s === 0 || s === 7 || s === 10) c.up(53, 4, 1).forEach((n, j) => p('rhodes', n, s ? 3 : 7, s === 7 ? .05 : .095, j * .018 + late)); if (s === 0 || s === 11) p('sub', c.root(31), s ? 3 : 7, .42); if (s === 9) p('kick', 0, 1, .35, late); if (s === 4 || s === 12) p('rim', 0, 1, .22, .012); if (s % 2 === 0 || s === 15) p('hat', 0, 1, s % 4 ? .035 : .055, late); c.lead((m, l) => p('voice', m, l, .2, .02));
+    /* gallery, after Frank Ocean: wide electric piano chords over warm strings, a round bass, a slow heavy beat and a guitar that answers */
+    sea: { bpm: 82, chords: ['F', 'Em', 'Dm', 'C'], room: .32, gain: 1.05, write(s, p, c) {
+      const late = s % 2 ? .025 : 0, n = c.up(57, 4, 1); if (s === 0 || s === 6 || s === 10) n.forEach((m, j) => p('rhodes', m, s ? 4 : 6, s === 6 ? .09 : .14, j * .014)); if (s === 0) c.up(64, 3, 1).forEach(m => p('saws', m, 16, .03));
+      if (s === 0 || s === 7 || s === 10) { p('bass', c.root(33), s ? 2.5 : 6, .27, late); p('sub', c.root(33), s ? 2.5 : 6, .13, late); } if (s === 0 || s === 7 || s === 10) p('kick', 0, 1, s ? .36 : .46, late); if (s === 4 || s === 12) { p('snare', 0, 1, .34, .01); p('clap', 0, 1, .16, .014); } if (s % 2 === 0 || s === 15) p('hat', 0, 1, s % 4 ? .1 : .06, late);
+      if (!c.lead((m, l) => { p('voice', m, l, .34, .01); p('rhodes', m + 12, l, .09); })) { const i = '..4.3.2...4.5.3.'[s]; if (i !== '.') p('clean', c.up(64, 6, 1)[+i], 5, .26); }
+      if (c.bar % 4 === 3 && s > 12) p('tom', 0, 1, .26);
     } },
     /* inspo, after Rosalia: a nylon guitar, handclaps answering each other, a very low drum, the flamenco way down to E */
     fan: { bpm: 92, chords: ['Am', 'G', 'F', 'E'], room: .2, gain: .8, write(s, p, c) {
@@ -76,11 +79,11 @@
     } },
     /* I vibe to, after faccianuvola: bright dance synths that breathe with the kick */
     cloud: { bpm: 108, chords: ['F', 'G', 'Em', 'Am'], room: .22, gain: .85, pump: 1, write(s, p, c) {
-      if (s === 0) c.up(59, 4).forEach(n => p('saws', n, 16, .05)); p('arp', c.up(72, 4)[[0, 2, 1, 3, 2, 1, 3, 0][s % 8]], 1, .11); if (s % 4 === 2) p('bass', c.root(33), 1.8, .42); if (s % 4 === 0) p('kick', 0, 1, .55); if (s % 4 === 2) p('hat', 0, 1, .15); if (s === 4 || s === 12) p('clap', 0, 1, .2); c.lead((m, l) => p('synth', m + 12, l, .075));
+      if (s === 0) c.up(59, 4).forEach(n => p('saws', n, 16, .05)); p('arp', c.up(72, 4)[[0, 2, 1, 3, 2, 1, 3, 0][s % 8]], 1, .17); if (s % 4 === 2) p('bass', c.root(33), 1.8, .34); if (s % 4 === 0) p('kick', 0, 1, .42); if (s % 4 === 2) p('hat', 0, 1, .15); if (s === 4 || s === 12) p('clap', 0, 1, .2); c.lead((m, l) => p('synth', m + 12, l, .12));
     } },
     /* sport, after Bad Bunny: a reggaeton beat, a bass you feel more than hear, a marimba */
     beach: { bpm: 94, chords: ['Am', 'F', 'C', 'G'], room: .1, gain: .68, write(s, p, c) {
-      const r = [0, 3, 6, 8, 11, 14].indexOf(s); if (s % 4 === 0) p('kick', 0, 1, .6); if (on('...x..x....x..x.', s)) p('snare', 0, 1, s % 8 === 3 ? .4 : .3); if (s === 0 || s === 6 || s === 8) p('sub', c.root(29), s === 8 ? 6 : 2, .55); p('shaker', 0, 1, s % 2 ? .03 : .06); if (r >= 0) { const n = c.up(60, 3)[[0, 1, 2, 1, 2, 0][r]]; p('marimba', n, 2, .24); if (c.k > .3) p('marimba', n + 12, 2, .1); } c.lead((m, l) => p('synth', m, l * .8, .07)); if (c.bar % 4 === 3 && s > 11) p('tom', 0, 1, .2);
+      const r = [0, 3, 6, 8, 11, 14].indexOf(s); if (s % 4 === 0) p('kick', 0, 1, .6); if (on('...x..x....x..x.', s)) p('snare', 0, 1, s % 8 === 3 ? .4 : .3); if (s === 0 || s === 6 || s === 8) p('sub', c.root(29), s === 8 ? 6 : 2, .45); p('shaker', 0, 1, s % 2 ? .03 : .06); if (r >= 0) { const n = c.up(60, 3)[[0, 1, 2, 1, 2, 0][r]]; p('marimba', n, 2, .32); if (c.k > .3) p('marimba', n + 12, 2, .16); } c.lead((m, l) => p('synth', m, l * .8, .11)); if (c.bar % 4 === 3 && s > 11) p('tom', 0, 1, .2);
     } },
     /* bedtime: the melody on a music box that is running down */
     bed: { bpm: 70, chords: ['C', 'G', 'Am', 'F'], room: .5, gain: 1, write(s, p, c) {
