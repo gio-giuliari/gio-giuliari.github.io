@@ -11,7 +11,7 @@
   /* where the photos sit around the globe, in percent of the stage */
   const WIDE = [[22, 19], [78, 81], [90, 50], [10, 50], [78, 19], [22, 81]], SMALL = [[16, 13], [84, 87], [84, 13], [16, 87]];
   const SPIN = 1900, MOVE = 1000, STAY = 4200, clamp = v => Math.min(1, Math.max(0, v)), ease = t => t * t * (3 - 2 * t);
-  let W = 0, H = 0, A = 4, at = 0, from, clock = 0, span = SPIN, shown = false, auto = !calm, open = false, near = true, loaded = false, last = 0, drawn = 0, raf = 0, slots = [];
+  let W = 0, H = 0, A = 4, at = 0, from, clock = 0, span = SPIN, shown = false, auto = !calm, open = false, near = true, loaded = false, last = 0, drawn = 0, raf = 0, slots = [], wide = null;
 
   const view = q => ({ lat: q.lat * .6, lon: q.lon });
   const words = () => {
@@ -19,31 +19,39 @@
     play.textContent = auto ? 'II' : '▶'; play.setAttribute('aria-label', tr(auto ? 'Pause the globe' : 'Play the globe')); title.setAttribute('aria-live', auto ? 'off' : 'polite');
     ring.querySelectorAll('button').forEach(b => b.setAttribute('aria-label', `${tr('See in the gallery:')} ${tr(b.dataset.title)}`));
   };
+  const small = file => `photos/small/${file}.jpg`;
   const hide = () => { shown = false; ring.querySelectorAll('button').forEach(b => { b.classList.remove('on'); b.disabled = true; }); };
   const show = () => {
     shown = true; const q = SPOTS[at], n = Math.min(slots.length, q.pics.length);
     /* a place with many photos shows different ones on each visit */
     ring.replaceChildren(...Array.from({ length: n }, (_, i) => {
       const [file, name] = q.pics[(q.seen + i) % q.pics.length], b = document.createElement('button'), im = new Image(); b.type = 'button'; b.dataset.file = file; b.dataset.title = name;
-      b.style.cssText = `left:${slots[i][0]}%;top:${slots[i][1]}%;transition-delay:${i * 110}ms`; im.alt = ''; im.src = `photos/${file}.jpg`; b.append(im); return b;
+      b.style.cssText = `left:${slots[i][0]}%;top:${slots[i][1]}%`; im.alt = ''; im.src = small(file); b.append(im);
+      /* a photo pops up once it is ready to be seen, never as an empty frame */
+      const pop = () => { if (!b.disabled && b.isConnected) { b.classList.add('on'); b.since = clock; } };
+      Promise.all([im.decode().catch(() => {}), new Promise(z => setTimeout(z, 30 + i * 110))]).then(pop); return b;
     }));
-    q.seen += n; words(); ring.offsetWidth; ring.querySelectorAll('button').forEach(b => b.classList.add('on'));
+    q.seen += n; words();
+    const next = SPOTS[(at + 1) % SPOTS.length]; for (let i = 0; i < Math.min(slots.length, next.pics.length); i++) new Image().src = small(next.pics[(next.seen + i) % next.pics.length][0]);
   };
   const travel = i => { from = now(); at = (i + SPOTS.length) % SPOTS.length; clock = 0; span = calm ? 0 : MOVE; hide(); words(); };
   const now = () => { const to = view(SPOTS[at]), k = span ? ease(clamp(clock / span)) : 1, turn = ((to.lon - from.lon + 540) % 360 + 360) % 360 - 180, d = from.spin ? to.lon - from.lon : turn; return { lat: from.lat + (to.lat - from.lat) * k, lon: from.lon + d * k }; };
   const start = () => { at = 0; const v = view(SPOTS[0]); from = { lat: 25, lon: v.lon - 560, spin: true }; clock = 0; span = calm ? 0 : SPIN; auto = !calm; hide(); words(); };
 
   function layout() {
-    W = box.clientWidth; H = box.clientHeight; if (!W) return; const wide = W >= 700; slots = wide ? WIDE : SMALL; A = wide ? 4 : 3;
-    c.width = Math.ceil(W / A); c.height = Math.ceil(H / A); if (shown) show();
+    W = box.clientWidth; H = box.clientHeight; if (!W) return; const was = wide; wide = W >= 700; slots = wide ? WIDE : SMALL; A = wide ? 4 : 3;
+    const w = Math.ceil(W / A), h = Math.ceil(H / A);
+    /* phones report a new size each time the address bar slides: keep the photos, and redraw only if the globe's own box changed */
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; c.style.width = w * A + 'px'; c.style.height = h * A + 'px'; if (loaded && from) paint(); }
+    if (shown && was !== wide) show();
   }
   function paint() {
     const w = c.width, h = c.height, grow = from.spin && span ? ease(clamp(clock / span * 1.25)) : 1, v = { ...now(), cx: Math.round(w / 2), cy: Math.round(h / 2), R: Math.max(2, Math.min(h * .4, w * (W >= 700 ? .23 : .36)) * grow) };
     G.draw(x, v, new Set(), new Set());
     const dot = (a, b, s, col) => { x.fillStyle = col; x.fillRect(Math.round(a - s / 2), Math.round(b - s / 2), s, s); };
     if (grow < 1) return;
-    const q = SPOTS[at], s = G.project(v, q.lat, q.lon), age = clock - span;
-    if (shown) slots.slice(0, ring.children.length).forEach(([px, py], i) => { const k = calm ? 1 : clamp((age - i * 110) / 420), ex = px / 100 * w, ey = py / 100 * h, n = Math.floor(Math.hypot(ex - s.x, ey - s.y) / 4); for (let j = 2; j < n * k; j++) dot(s.x + (ex - s.x) * j / n, s.y + (ey - s.y) * j / n, 1, '#fff'); });
+    const q = SPOTS[at], s = G.project(v, q.lat, q.lon), kids = ring.children;
+    if (shown) slots.slice(0, kids.length).forEach(([px, py], i) => { if (!kids[i].classList.contains('on')) return; const k = calm ? 1 : clamp((clock - kids[i].since) / 420), ex = px / 100 * w, ey = py / 100 * h, n = Math.floor(Math.hypot(ex - s.x, ey - s.y) / 4); for (let j = 2; j < n * k; j++) dot(s.x + (ex - s.x) * j / n, s.y + (ey - s.y) * j / n, 1, '#fff'); });
     SPOTS.forEach(o => { const e = G.project(v, o.lat, o.lon); if (e.front && o !== q) { dot(e.x, e.y, 4, '#070b1f'); dot(e.x, e.y, 2, '#fff'); } });
     if (s.front) { dot(s.x, s.y, calm || Math.floor(clock / 300) % 2 ? 8 : 10, '#070b1f'); dot(s.x, s.y, 6, '#fff'); dot(s.x, s.y, 4, '#ff9a45'); }
   }

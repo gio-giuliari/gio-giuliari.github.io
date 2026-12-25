@@ -233,9 +233,10 @@
     const st = films[0].stage; W = st.clientWidth; H = st.clientHeight; wide = W >= 900; hs = Math.max(3, Math.floor(Math.min(W * .8, H * .62) / 64));
     document.documentElement.style.setProperty('--hs', hs + 'px'); document.documentElement.style.setProperty('--s', Math.max(3, hs - 2) + 'px'); films.forEach(f => f.layout());
   }
-  let last = 0, wait = 0;
+  let last = 0, wait = 0, hidden = false;
+  addEventListener('room', e => { hidden = !!e.detail; }); // the story rests while a room covers it
   function frame(now) {
-    const dt = Math.min(50, now - last); last = now;
+    const dt = Math.min(50, now - last); last = now; if (hidden) { requestAnimationFrame(frame); return; }
     if ((wait += dt) > 100) { wait = 0; if (!calm) tick++; }
     films.forEach(f => { const v = f.want(), d = v - f.p; if (!f.near()) { f.p = v; return; } f.p = calm || Math.abs(d) < .0002 ? v : f.p + d * (1 - Math.exp(-dt / 110)); f.show(); f.render(f.p); });
     requestAnimationFrame(frame);
