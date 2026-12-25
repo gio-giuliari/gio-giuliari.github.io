@@ -50,9 +50,13 @@
       E(x, 24, 46, 40, 12, '#eef2f6'); R(x, 16, 26, 17, 12, '#6b4630'); for (let i = 0; i < 6; i++) R(x, 16, 27 + i * 2, 17, 1, '#54361f'); for (let i = 0; i < 7; i++) R(x, 14 + i, 26 - i, 21 - 2 * i, 1, i > 3 ? '#fff' : '#f3f6f9'); R(x, 28, 17, 3, 6, '#54361f'); R(x, 20, 29, 5, 5, t % 23 ? '#ffd35a' : '#f0a03c'); R(x, 22, 29, 1, 5, '#54361f'); R(x, 28, 30, 3, 8, '#3a2415');
       for (let i = 0; i < 4; i++) { const k = (t * .4 + i * 4) % 16; E(x, 29 + Math.sin(k * .5) * 2, 16 - k, 1 + k * .14, 1 + k * .12, '#dfe5ec'); } for (let i = 0; i < 28; i++) R(x, (hash(i, 1) * 48 + Math.sin(t * .1 + i) * 2 + 48) % 48, (hash(i, 2) * 48 + t * (.3 + hash(i, 3) * .3)) % 48, 1, 1, '#fff'); eq(x, t, '#5b6b8c');
     } },
-    blake: { f(x, t) { /* night water and piano keys */
-      bands(x, 48, 0, 32, ['#0b1030', '#131c4a', '#1d2d6b', '#2b4590']); E(x, 33, 11, 5, 5, '#dfe8ff'); for (let i = 1; i < 6; i++) { const k = (t * .35 + i * 6) % 30; for (let a = 0; a < 40; a++) { const g = a * TAU / 40; R(x, 18 + Math.cos(g) * k, 22 + Math.sin(g) * k * .4, 1, 1, k < 12 ? '#9fc0ff' : k < 22 ? '#5f86d8' : '#2f4f9f'); } }
-      E(x, 18, 20, 2, 2, '#fff'); for (let i = 0; i < 8; i++) { const d = (Math.floor(t / 4) * 5) % 8 === i ? 1 : 0; R(x, i * 6, 32 + d, 5, 12, d ? '#bcd0ff' : '#f5f5f7'); } [0, 1, 3, 4, 5].forEach(i => R(x, i * 6 + 4, 32, 3, 7, '#0b1030')); eq(x, t, '#5f86d8');
+    nuvola: { f(x, t) { /* a cloud with a face drifting over the mountains, with sun, stars and rainbow */
+      bands(x, 48, 0, 40, ['#5a7fd6', '#7fa6ea', '#a9c8f5', '#f6cfe0']); [[4, 4], [15, 2], [27, 5], [21, 9], [3, 13]].forEach(([a, b], i) => { if ((Math.floor(t / 5) + i) % 4) R(x, a, b, 1, 1, '#fff'); }); E(x, 41, 8, 5, 5, '#ffd35a'); E(x, 40, 7, 3, 3, '#fff1b0');
+      ['#e0453a', '#ff9a45', '#ffe066', '#5fbf6a', '#4f86e0'].forEach((c, i) => { for (let a = 0; a <= 60; a++) { const g = Math.PI * a / 60; R(x, 24 - Math.cos(g) * (23 - i), 36 - Math.sin(g) * (23 - i), 1, 1, c); } });
+      [[7, 27, '#6f7fae'], [41, 25, '#6f7fae'], [24, 31, '#566596']].forEach(([a, b, c]) => { for (let y = b; y < 44; y++) R(x, a - (y - b), y, 2 * (y - b) + 1, 1, y - b < 3 ? '#fff' : c); });
+      R(x, 0, 39, 48, 5, '#4f9a55'); for (let i = 0; i < 9; i++) R(x, i * 5 + 2 + (Math.floor(t / 6) + i) % 2, 40 + i % 3, 1, 1, ['#ff86b6', '#fff', '#ffe066'][i % 3]);
+      const a = 24 + Math.round(Math.sin(t * .05) * 4), b = 25 + Math.round(Math.sin(t * .11) * 1.4); [['#c9d8f2', 1], ['#fff', 0]].forEach(([c, d]) => { E(x, a - 9, b + 3 + d, 4.6, 4, c); E(x, a + 9, b + 3 + d, 4.6, 4, c); E(x, a - 3, b - 1 + d, 5.6, 5.6, c); E(x, a + 5, b + 1 + d, 4.6, 4.6, c); R(x, a - 9, b + 1 + d, 18, 6, c); });
+      const shut = t % 34 < 3; [a - 5, a + 4].forEach(e => R(x, e, b + (shut ? 1 : 0), 2, shut ? 1 : 3, '#1d1d1f')); R(x, a - 8, b + 3, 3, 1, '#ff9ec0'); R(x, a + 6, b + 3, 3, 1, '#ff9ec0'); R(x, a - 2, b + 3, 1, 1, '#1d1d1f'); R(x, a - 1, b + 4, 3, 1, '#1d1d1f'); R(x, a + 2, b + 3, 1, 1, '#1d1d1f'); eq(x, t, '#7fa6ea');
     } },
     bunny: { f(x, t) { /* a rabbit in sunglasses at the beach */
       bands(x, 48, 0, 26, ['#ff8a5c', '#ffa95c', '#ffd06b']); E(x, 38, 20, 6, 6, '#fff1b0'); R(x, 0, 24, 48, 9, '#1fa7b8'); for (let i = 0; i < 6; i++) R(x, (i * 9 + t * .4) % 50 - 2, 26 + i % 3 * 2, 5, 1, '#a6ece0'); R(x, 0, 32, 48, 16, '#f0d49a');
