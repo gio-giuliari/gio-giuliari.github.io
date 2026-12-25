@@ -34,8 +34,8 @@ h3 { font: 600 21px/1.2 var(--sans); letter-spacing: -.01em; }
 
 /* ---------- nav ---------- */
 .nav { position: fixed; inset: 0 0 auto; z-index: 50; background: rgba(0, 0, 0, .82); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
-.nav nav { display: flex; justify-content: space-between; align-items: center; max-width: 1024px; height: 44px; margin: auto; padding: 0 22px; }
-.nav ul { display: flex; gap: clamp(16px, 4vw, 36px); }
+.nav nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 44px; padding: 0 22px; } .nav .brand { justify-self: start; }
+.nav ul { display: flex; gap: clamp(16px, 4vw, 36px); } .nav .tools { justify-self: end; gap: 16px; }
 .nav a { display: flex; align-items: center; height: 44px; color: #f5f5f7; font-size: 13px; letter-spacing: -.01em; text-decoration: none; }
 .nav li a:hover { color: #fff; text-decoration: underline; }
 .nav select { height: 44px; padding: 0 2px; border: 0; background: transparent; color: #f5f5f7; font: 600 13px/1 inherit; font-family: inherit; cursor: pointer; } .nav option { background: #1d1d1f; }
@@ -208,10 +208,11 @@ footer small { font-size: 13px; color: #a9afc6; }
   .steps > li::before { left: 0; } .steps > li:not(:last-child)::after { left: 4px; }
   .steps span { grid-row: auto; } .steps ul { grid-column: 1; }
   .bars li { gap: 6px 12px; grid-template-columns: minmax(0, 1fr) auto; } .bars i { grid-row: 2; grid-column: 1 / -1; }
-  .nav .opt { display: none; } #sound { justify-content: center; margin: 0 -8px; } #sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .arts { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .nav ul { gap: clamp(9px, 2.9vw, 14px); } .nav nav { padding: 0 14px; }
+  .nav .opt { display: none; } .arts { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .nav ul { gap: clamp(9px, 2.9vw, 14px); } .nav .tools { gap: 8px; } .nav nav { padding: 0 14px; }
 }
 /* small phones: the lists beside the head need less room */
 @media (max-width: 899px) and (max-height: 700px) { .side .hero { font-size: 27px; } .side .lead { margin-top: 4px; font-size: 16px; } .side ul { margin-top: 8px; } .side li { padding: 5px 0; font-size: 15px; line-height: 1.35; } }
+@media (max-width: 860px) { #sound { justify-content: center; margin: 0 -8px; } #sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 374px) { .nav nav { padding: 0 10px; } .nav ul { gap: 8px; } .nav a, .nav select { font-size: 12px; } .nav .brand { font-size: 18px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

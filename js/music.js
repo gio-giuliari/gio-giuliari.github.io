@@ -29,7 +29,7 @@
     rhodes: (a, o, n, t, len, v) => { const f = hz(n), e = env(a, o, t, v, .004, len * 1.3), end = t + len * 1.3 + .05, w = osc(a, e, 'sine', f, t, end), m = env(a, w.frequency, t, f * 1.3, .003, len * .6), k = env(a, w.frequency, t, f * .9, .001, .09); osc(a, m, 'sine', f, t, end); osc(a, k, 'sine', f * 7, t, t + .15); },
     box: (a, o, n, t, len, v) => { const f = hz(n); osc(a, env(a, o, t, v, .002, 1.8), 'sine', f, t, t + 1.9); osc(a, env(a, o, t, v * .35, .001, .5), 'sine', f * 3.01, t, t + .6); osc(a, env(a, o, t, v * .15, .001, .12), 'sine', f * 6.2, t, t + .2); },
     marimba: (a, o, n, t, len, v) => { const f = hz(n); osc(a, env(a, o, t, v, .002, .38), 'sine', f, t, t + .45); osc(a, env(a, o, t, v * .4, .001, .07), 'sine', f * 3.93, t, t + .1); },
-    saws: (a, o, n, t, len, v) => { const F = filt(a, env(a, o, t, v, .02, len * 1.15), 'lowpass', 2600), end = t + len * 1.15 + .05; [-14, -5, 5, 14].forEach(c => osc(a, F, 'sawtooth', hz(n), t, end, c)); },
+    saws: (a, o, n, t, len, v) => { const F = filt(a, env(a, o, t, v, .02, len * 1.15), 'lowpass', 2600), end = t + len * 1.15 + .05; [-11, 11].forEach(c => osc(a, F, 'sawtooth', hz(n), t, end, c)); },
     synth: (a, o, n, t, len, v) => { const F = filt(a, env(a, o, t, v, .012, len + .12), 'lowpass', 3400, 2), end = t + len + .2; osc(a, F, 'sawtooth', hz(n), t, end, -6); osc(a, F, 'square', hz(n), t, end, 6); },
     arp: (a, o, n, t, len, v) => { const F = filt(a, env(a, o, t, v, .003, .16), 'lowpass', 900, 6); F.frequency.setValueAtTime(3800, t); F.frequency.exponentialRampToValueAtTime(500, t + .15); osc(a, F, 'sawtooth', hz(n), t, t + .2); },
     bass: (a, o, n, t, len, v) => { const F = filt(a, env(a, o, t, v, .006, len + .05), 'lowpass', 520, 1.5), end = t + len + .1; osc(a, F, 'sawtooth', hz(n), t, end); osc(a, F, 'sine', hz(n), t, end); },
@@ -49,7 +49,7 @@
   const A4 = [[45, 52, 57, 61, 64, 69], [44, 52, 56, 59, 64, 68], [42, 49, 57, 61, 64, 69], [38, 45, 57, 62, 66, 69]];
   const PIECES = {
     /* waking up and poems, after Bon Iver: a steel guitar in a big cold room, voices arriving one by one */
-    cabin: { step: .205, len: 16, room: .55, gain: 1.15, write(s, b, p, k) {
+    cabin: { step: .205, len: 16, room: .55, gain: 1, write(s, b, p, k) {
       const c = A4[b % 4], i = { 0: 0, 2: 3, 4: 2, 6: 4, 8: 1, 10: 5, 12: 2, 14: 3 }[s]; if (i !== undefined) p('steel', c[i], 9, i < 2 ? .3 : .21);
       if (s === 0) { const v = seg(k, .05, .35); if (v) [c[2], c[3], c[4]].forEach((n, j) => p('voice', n, 16, .1 * v, j * .05)); if (k > .55) c.slice(3).forEach(n => p('voice', n + 12, 16, .035)); }
       if (k > .3 || b > 3) tune([[[4, 73, 4], [8, 76, 8]], [[2, 71, 6], [10, 68, 6]], [[4, 69, 4], [8, 73, 5], [13, 71, 3]], [[0, 69, 13]]][b % 4], s, (n, l) => p('voice', n, l, .19));
@@ -80,7 +80,7 @@
     } },
     /* I vibe to, after faccianuvola: fast, bright dance synths that breathe with the kick */
     cloud: { step: .121, len: 16, room: .22, gain: .8, pump: 1, write(s, b, p) {
-      const c = [[48, 60, 64, 67, 71], [50, 62, 66, 69, 74], [52, 59, 64, 67, 71], [47, 59, 62, 67, 74]][b % 4]; if (s === 0) c.slice(1).forEach(n => p('saws', n, 16, .035)); p('arp', c[[1, 3, 2, 4, 3, 2, 4, 1][s % 8]] + 12, 1, .11); if (s % 4 === 2) p('bass', c[0] - 12, 1.8, .42); if (s % 4 === 0) p('kick', 0, 1, .65); if (s % 4 === 2) p('hat', 0, 1, .16); if (s === 4 || s === 12) p('clap', 0, 1, .2);
+      const c = [[48, 60, 64, 67, 71], [50, 62, 66, 69, 74], [52, 59, 64, 67, 71], [47, 59, 62, 67, 74]][b % 4]; if (s === 0) c.slice(1).forEach(n => p('saws', n, 16, .05)); p('arp', c[[1, 3, 2, 4, 3, 2, 4, 1][s % 8]] + 12, 1, .11); if (s % 4 === 2) p('bass', c[0] - 12, 1.8, .42); if (s % 4 === 0) p('kick', 0, 1, .65); if (s % 4 === 2) p('hat', 0, 1, .16); if (s === 4 || s === 12) p('clap', 0, 1, .2);
       if (b % 8 > 1) tune([[[0, 79, 3], [3, 78, 3], [6, 74, 5], [12, 76, 4]], [[0, 78, 3], [3, 76, 3], [6, 74, 4], [10, 69, 6]], [[0, 79, 3], [3, 78, 3], [6, 76, 4], [10, 79, 2], [12, 83, 4]], [[0, 81, 3], [4, 79, 4], [8, 74, 8]]][b % 4], s, (n, l) => p('synth', n, l, .075));
     } },
     /* sport, after Bad Bunny: a reggaeton beat, a bass you feel more than hear, a marimba */
