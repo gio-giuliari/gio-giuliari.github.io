@@ -77,6 +77,41 @@
       const N = BAEZA.GROW, M = BAEZA.BLOOM, up = t * 100 % 19500 / 25, n = up < N + M ? up : up < 600 ? N + M : up < 600 + M ? N + M - (up - 600) : Math.max(0, N - (up - 600 - M) * 1.5);
       const k = Math.round(n); if (k === BAEZA.on) return; BAEZA.on = k; x.drawImage(BAEZA.frame(k), 0, 0);
     } },
+    /* food. A lemon tart on its plate: it cracks, scatters, waits, and is put back together */
+    bottura: { w: 84, h: 100, still: 70, f(x, t) {
+      const q = t % 150, go = q < 28 ? 0 : q < 36 ? (q - 28) / 8 : q < 118 ? 1 : Math.max(0, 1 - (q - 118) / 16), s = go * (2 - go), shake = q > 21 && q < 28 ? (q % 2 ? 1 : -1) : 0;
+      R(x, 0, 0, 84, 100, '#22384a'); for (let b = 0; b < 100; b += 4) R(x, 0, b, 84, 1, '#294255'); E(x, 43, 53, 39, 39, '#172835'); E(x, 42, 50, 39, 39, '#d8d2c6'); E(x, 42, 50, 37.5, 37.5, '#f7f4ee'); E(x, 42, 50, 28, 28, '#e6e0d4'); E(x, 42, 50, 27, 27, '#f2eee6');
+      for (let i = 0; i < 95; i++) { const g = hash(i, 11) * TAU, d = (6 + hash(i, 12) * 27) * s, n = i % 9 === 0 ? 3 : i % 3 ? 1 : 2; if (s > .05) R(x, 42 + Math.cos(g) * d, 50 + Math.sin(g) * d, n, n, i % 13 === 0 ? '#5fae55' : i % 11 === 0 ? '#d9482b' : i % 4 ? '#ffd35a' : '#fff1b0'); }
+      const cut = [-2.7, -1.3, .1, 1.2, 2.3], way = [[-10, 5], [-5, -10], [10, -7], [9, 7], [-1, 12]];
+      for (let b = -16; b < 16; b++) for (let a = -16; a < 16; a++) {
+        const d = Math.hypot(a + .5, b + .5); if (d > 16) continue; const g = Math.atan2(b + .5, a + .5) + (hash(Math.floor(d / 3), 5) - .5) * .5; let k = cut.findIndex(c => g < c); if (k < 0) k = 0;
+        const c = d > 14.6 ? '#8f5a2c' : d > 12 ? ((a + b) % 4 ? '#d79a55' : '#b87a3c') : d > 11 ? '#e0a92e' : a + b < -7 && d < 9 ? '#fff1b0' : '#ffd35a'; R(x, 42 + a + way[k][0] * s + shake, 50 + b + way[k][1] * s, 1, 1, c);
+      }
+    } },
+    /* a short on a phone: a pan tossing pasta, tomatoes and basil over the flame */
+    nicky: { w: 84, h: 100, still: 8, f(x, t) {
+      R(x, 0, 0, 84, 100, '#f0b23a'); for (let i = 0; i < 24; i++) R(x, i % 6 * 15 + (Math.floor(i / 6) % 2) * 7, Math.floor(i / 6) * 27 + 7, 3, 3, '#f7c863');
+      R(x, 13, 5, 62, 92, '#b87a1e'); R(x, 11, 3, 62, 92, '#15151a'); R(x, 14, 7, 56, 84, '#2f4a52'); for (let b = 0; b < 5; b++) for (let a = 0; a < 7; a++) R(x, 14 + a * 8, 7 + b * 8, 7, 7, (a * 3 + b) % 5 ? '#3a5a63' : '#446b74'); R(x, 35, 4, 14, 2, '#2c2c34');
+      R(x, 14, 72, 56, 19, '#1f2a30'); R(x, 14, 71, 56, 2, '#8f9aa3'); R(x, 25, 68, 28, 3, '#4a545c');
+      const k = t % 14 / 14, up = Math.sin(k * Math.PI), tilt = k < .2 ? 2 : k > .85 ? 1 : 0, y = 58 - tilt;
+      for (let i = 0; i < 9; i++) { const h = 3 + hash(i, t % 7) * 5; R(x, 26 + i * 3, 69 - h, 2, h, i % 2 ? '#ff9a45' : '#ffd35a'); R(x, 26 + i * 3, 69 - h * .4, 2, h * .4, '#5aa7e8'); }
+      for (let i = 0; i < 20; i++) { const u = hash(i, 21), high = up * (12 + hash(i, 22) * 24), a = 26 + u * 24 + Math.sin(k * Math.PI) * (u - .6) * 9, b = y - 1 - (i % 3) * 2 - high, c = i % 5; if (c === 0) { E(x, a + 1, b, 2, 2, '#e0453a'); R(x, a, b - 1, 1, 1, '#ff9a86'); } else if (c === 1) R(x, a, b, 3, 2, '#5fae55'); else { const v = (i + Math.floor(t / 2)) % 2; R(x, a, b, v ? 5 : 3, v ? 3 : 5, '#f3cf72'); R(x, a, b, v ? 1 : 3, v ? 3 : 1, '#c9983c'); } }
+      R(x, 22, y, 34, 2, '#7d8790'); for (let i = 0; i < 6; i++) R(x, 23 + i, y + 2 + i, 32 - 2 * i, 1, i ? '#3b434a' : '#56616a'); L(x, 55, y + 2, 68, y - 3 - tilt, 2, '#7a4a2a');
+      R(x, 18, 80, 24, 2, '#f5f5f7'); R(x, 18, 84, 16, 1, '#a9b4bc'); R(x, 14, 90, 56, 1, '#55616a'); R(x, 14, 90, 56 * (t % 140 / 140), 1, '#e0302f'); [50, 57, 64].forEach((b, i) => E(x, 65, b - 34, 2, 2, ['#ff6a6a', '#f5f5f7', '#f5f5f7'][i]));
+    } },
+    /* a nonna rolling out the dough, which then becomes tagliatelle */
+    grannies: { w: 84, h: 100, still: 60, f(x, t) {
+      const q = t % 170, roll = q < 96, big = Math.min(1, q / 90), s = roll ? Math.sin(q * .42) : 0, nod = roll && s > 0 ? 1 : 0;
+      R(x, 0, 0, 84, 70, '#e8b98a'); for (let a = 0; a < 84; a += 12) R(x, a, 0, 6, 70, '#eec59a'); R(x, 4, 10, 17, 22, '#7a4a2a'); R(x, 6, 12, 13, 18, '#a9d6ee'); E(x, 13, 30, 6, 3.4, '#7cbf5a'); R(x, 6, 30, 13, 2, '#7a4a2a'); R(x, 12, 12, 1, 18, '#7a4a2a'); R(x, 3, 32, 19, 2, '#5c361d');
+      R(x, 62, 22, 19, 2, '#7a4a2a'); [[63, '#e0453a'], [69, '#f3cf72'], [75, '#5fae55']].forEach(([a, c]) => { R(x, a, 14, 5, 8, '#f5f0e6'); R(x, a, 17, 5, 5, c); R(x, a, 12, 5, 2, '#7a4a2a'); });
+      E(x, 42, 74, 21, 27, '#3f5f8f'); for (let i = 0; i < 26; i++) { const a = 24 + hash(i, 31) * 36, b = 53 + hash(i, 32) * 18; if (Math.hypot((a - 42) / 19, (b - 74) / 25) < 1) R(x, a, b, 1, 1, '#c9d8f2'); } R(x, 33, 55, 18, 17, '#fff6ea'); L(x, 34, 48, 34, 56, 2, '#fff6ea'); L(x, 48, 48, 48, 56, 2, '#fff6ea');
+      R(x, 38, 42 + nod, 8, 7, '#d99f78'); E(x, 42, 13 + nod, 6, 5.5, '#b9bdc9'); E(x, 42, 12 + nod, 5, 4, '#d9dbe2'); E(x, 42, 28 + nod, 14, 14, '#c6c9d3'); E(x, 42, 25 + nod, 13, 11, '#e2e4ea'); E(x, 42, 32 + nod, 11, 12, '#efbf98'); E(x, 42, 21 + nod, 10, 4, '#e2e4ea');
+      const y = 30 + nod, shut = t % 37 < 3; [34, 44].forEach(a => { R(x, a, y, 7, 6, '#6b3f2a'); R(x, a + 1, y + 1, 5, 4, '#fdf3e4'); R(x, a + 2, y + (shut ? 3 : 2), 2, shut ? 1 : 2, '#2b2b34'); }); R(x, 41, y + 2, 3, 1, '#6b3f2a'); R(x, 41, y + 5, 3, 3, '#dd9f78'); E(x, 35, y + 9, 2, 1.5, '#f08f82'); E(x, 50, y + 9, 2, 1.5, '#f08f82'); R(x, 37, y + 8, 1, 1, '#8f3a34'); R(x, 38, y + 9, 1, 1, '#8f3a34'); R(x, 39, y + 9, 7, 2, '#fff'); R(x, 39, y + 11, 7, 1, '#8f3a34'); R(x, 38, y + 10, 1, 1, '#8f3a34'); R(x, 46, y + 9, 1, 2, '#8f3a34'); R(x, 47, y + 8, 1, 1, '#8f3a34');
+      R(x, 0, 70, 84, 30, '#a8703f'); R(x, 0, 70, 84, 2, '#c98f58'); [79, 88, 96].forEach(b => R(x, 0, b, 84, 1, '#97602f')); for (let i = 0; i < 34; i++) R(x, hash(i, 41) * 84, 73 + hash(i, 42) * 26, 1, 1, '#f5ead6');
+      const rx = 11 + 20 * big, ry = 5 + 6 * big; E(x, 42, 87, rx, ry, '#d9b868'); E(x, 42, 86, rx, ry, '#f7e2a0'); E(x, 40, 84, rx * .7, ry * .5, '#fcefc2');
+      const cut = Math.max(0, Math.min(1, (q - 104) / 26)); for (let a = 12; a < 12 + 60 * cut; a += 3) { const v = 1 - ((a + .5 - 42) / rx) ** 2; if (v > 0) { const h = ry * Math.sqrt(v); R(x, a, 86 - h, 1, 2 * h, '#b98f45'); } }
+      const p = roll ? 85 + s * 6 : 74, skin = '#efbf98', arm = '#3f5f8f'; [-1, 1].forEach(d => { L(x, 41 + d * 17, 58, 41 + d * 25, 66, 5, arm); L(x, 41 + d * 25, 66, 41 + d * 23, p - 2, 4, skin); }); R(x, 14, p, 56, 3, '#7a4a2a'); R(x, 22, p - 2, 40, 7, '#c98f58'); R(x, 22, p - 2, 40, 2, '#e3b27c'); R(x, 22, p + 4, 40, 1, '#97602f'); [-1, 1].forEach(d => E(x, 43 + d * 23, p + 1, 3.5, 3.5, skin));
+    } },
     /* music: a mood for each, with a little equaliser along the bottom */
     boniver: { f(x, t) { /* a cabin in the snow */
       bands(x, 48, 0, 34, ['#5b6b8c', '#7d8dab', '#a7b4c8', '#cfd6e0']); [[4, 12, 7], [13, 16, 6], [43, 11, 7], [35, 17, 5]].forEach(([a, b, k]) => { for (let i = 0; i < 24; i++) R(x, a - k * i / 24 * (1 - (i % 6) * .05), b + i, 2 * k * i / 24, 1, i % 6 < 2 ? '#e8edf3' : '#2c4640'); });

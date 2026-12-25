@@ -278,6 +278,16 @@ Inspo|Inspo|Inspo
 Inspo.|Inspo.|Inspo.
 What goes in through the eyes, and what comes out of the mouth.|Ce qui entre par les yeux, et ce qui sort par la bouche.|Quello che entra dagli occhi, e quello che esce dalla bocca.
 My eyes are full of…|Mes yeux sont pleins de…|I miei occhi sono pieni di…
+In my mouth…|Dans ma bouche…|Nella mia bocca…
+Osteria Francescana, Modena. Where a dropped lemon tart became a dish.|Osteria Francescana, Modène. Là où une tarte au citron tombée est devenue un plat.|Osteria Francescana, Modena. Dove una crostata al limone caduta è diventata un piatto.
+Unusual recipes, properly thought through.|Des recettes insolites, mais bien pensées.|Ricette insolite, ma studiate.
+Italian nonne making pasta by hand.|Des nonne italiennes qui font les pâtes à la main.|Nonne italiane che fanno la pasta a mano.
+Visit the restaurant|Voir le restaurant|Visita il ristorante
+Watch the shorts|Voir les shorts|Guarda gli shorts
+Watch the nonne|Voir les nonne|Guarda le nonne
+Pixel lemon tart that breaks on its plate, then comes back together|Tarte au citron en pixels qui se brise dans son assiette, puis se recompose|Crostata al limone in pixel che si rompe nel piatto e poi si ricompone
+Pixel phone showing a pan that tosses pasta over a flame|Téléphone en pixels montrant une poêle qui fait sauter des pâtes sur le feu|Telefono in pixel con una padella che fa saltare la pasta sul fuoco
+Pixel granny rolling out pasta dough and cutting it into ribbons|Grand-mère en pixels qui étale la pâte et la coupe en rubans|Nonna in pixel che stende la sfoglia e la taglia a nastri
 I vibe to…|Je vibre sur…|Vibro con…
 Sound on|Activer le son|Attiva l’audio
 Sound off|Couper le son|Disattiva l’audio
