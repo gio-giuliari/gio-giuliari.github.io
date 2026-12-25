@@ -99,20 +99,28 @@
     const c = $('.map', f.stage), x = c.getContext('2d'), globe = G.painter(c, () => { last = ''; }), box = $('.pins', f.stage); let A = 4; const snap = v => Math.round(v * A) / A;
     box.innerHTML = PLACES.map(q => `<span class="pin${q.been ? '' : ' work'}">${q.name}</span>`).join('') + '<b class="levelup">Level up!</b>' + REGION.map(q => `<span class="area">${q.name}</span>`).join(''); const areas = $$('.area', box), count = $('#count'), levelup = $('.levelup', box), labels = $$('.pin', box);
     f.panels.forEach((q, i) => { q.t = [(i + .16) / N, (i + .26) / N, i === N - 1 ? 1.1 : (i + .86) / N, i === N - 1 ? 1.2 : (i + .96) / N]; });
-    /* joining IMPACT: Gio drops onto Geneva, plants a flag and sets off fireworks. u counts stops */
+    /* joining IMPACT: Gio drops onto Geneva, plants a flag and sets off fireworks. Scrolling only brings Gio in and sends Gio off, the rest plays by the clock.
+       here: 0 = above the screen, 1 = landed. since: milliseconds since landing */
     const FIRE = [[-52, -52, '#ffd35a'], [56, -56, '#ff86b6'], [-66, -12, '#7fd0ff'], [68, -16, '#ff9a45'], [6, -76, '#ffd35a']];
     const WAVE = Array.from({ length: 8 }, (_, i) => { const q = S.sprite('act', { pose: 'wave', f: i, mouth: 'smile' }), k = document.createElement('canvas'); k.width = q.width; k.height = q.height; k.getContext('2d', { willReadFrequently: true }).drawImage(q, 0, 0); return k; });
+    let here = 0, since = 0, then = 0;
+    const clock = u => {
+      const now = performance.now(), dt = Math.min(150, now - then), off = Math.abs(u - MILE); then = now;
+      if (calm) { here = off < .3 ? 1 : 0; since = 800; return; }
+      if (off > .9) here = 0; else if (off < .3) here = Math.min(1, here + dt / 420); else here = Math.max(0, here - dt / 260);
+      if (!here) since = 0; else if (since || here === 1) since += dt;
+    };
     const party = (g, u, w, h) => {
-      const on = Math.abs(u - MILE) < .5; levelup.style.visibility = on && Math.abs(u - MILE) < .3 ? 'visible' : 'hidden'; if (!on) return;
+      levelup.style.visibility = since && here === 1 ? 'visible' : 'hidden'; if (!here) return;
       const px = (a, b, s, t, col) => { x.fillStyle = col; x.fillRect(snap(a), snap(b), s, t); };
-      const drop = seg(u, MILE - .42, MILE - .2), leave = seg(u, MILE + .32, MILE + .5), t = seg(u, MILE - .2, MILE + .3), size = Math.min(1, w / 230);
-      const ring = seg(t, 0, .45); if (ring > 0 && ring < 1) for (let j = 0; j < 32; j++) { const a = j * Math.PI / 16; px(g.x + Math.cos(a) * ring * 62, g.y + Math.sin(a) * ring * 24, 2, 2, '#fff'); }
-      FIRE.forEach(([a, b, col], n) => { const s = seg(t, n * .14, n * .14 + .42); if (s <= 0 || s >= 1) return; const q = s < .7 ? 3 : 2; for (let j = 0; j < 12; j++) { const d = j * Math.PI / 6, r = (1 - (1 - s) * (1 - s)) * 20; [1, .55].forEach(m => px(g.x + a * size + Math.cos(d) * r * m, g.y + b * size + Math.sin(d) * r * m + s * s * 6, m === 1 ? q : 2, m === 1 ? q : 2, m === 1 ? col : '#fff')); } });
-      const up = Math.round(46 * seg(t, .02, .2) * (1 - leave)), fx = Math.round(g.x - 24), fy = Math.round(g.y - up);
+      const size = Math.min(1, w / 230), beat = Math.floor(since / 110);
+      const ring = seg(since, 0, 650); if (ring > 0 && ring < 1) for (let j = 0; j < 32; j++) { const a = j * Math.PI / 16; px(g.x + Math.cos(a) * ring * 62, g.y + Math.sin(a) * ring * 24, 2, 2, '#fff'); }
+      if (here > .5) FIRE.forEach(([a, b, col], n) => { const s = seg(since, 150 + n * 330, 1100 + n * 330); if (s <= 0 || s >= 1) return; const q = s < .7 ? 3 : 2; for (let j = 0; j < 12; j++) { const d = j * Math.PI / 6, r = (1 - (1 - s) * (1 - s)) * 20; [1, .55].forEach(m => px(g.x + a * size + Math.cos(d) * r * m, g.y + b * size + Math.sin(d) * r * m + s * s * 6, m === 1 ? q : 2, m === 1 ? q : 2, m === 1 ? col : '#fff')); } });
+      const up = Math.round(46 * ease(seg(since, 80, 420)) * here), fx = g.x - 24, fy = g.y - up;
       if (up > 2) { px(fx - 1, fy - 1, 4, up + 2, '#070b1f'); px(fx, fy, 2, up, '#f5f5f7'); }
-      if (up > 14) { const n = Math.round(20 * seg(t, .1, .28)), wave = j => Math.round(Math.sin(j * .5 + t * 40) * j / 14); for (let j = 1; j <= n; j++) px(fx - j - 1, fy + wave(j) - 1, 3, 14, '#070b1f'); for (let j = 1; j <= n; j++) { px(fx - j, fy + wave(j), 1, 12, '#ffd35a'); if (j > 7 && j < 14) px(fx - j, fy + wave(j) + 3, 1, 6, '#e2662a'); } }
-      const hop = Math.abs(Math.sin(seg(t, .25, .85) * Math.PI * 3)) * 7, y = g.y - 64 - hop - (1 - drop * drop) * h - leave * leave * h;
-      x.drawImage(WAVE[Math.floor(t * 28) % 8], snap(g.x - 38), snap(y));
+      if (up > 14) { const n = Math.round(20 * seg(since, 250, 600) * here), wave = j => Math.round(Math.sin(j * .5 + beat * .8) * j / 14); for (let j = 1; j <= n; j++) px(fx - j - 1, fy + wave(j) - 1, 3, 14, '#070b1f'); for (let j = 1; j <= n; j++) { px(fx - j, fy + wave(j), 1, 12, '#ffd35a'); if (j > 7 && j < 14) px(fx - j, fy + wave(j) + 3, 1, 6, '#e2662a'); } }
+      const hop = Math.abs(Math.sin(seg(since, 250, 1750) * Math.PI * 3)) * 7, y = g.y - 64 - hop - (1 - here * here) * (g.y + 10);
+      x.drawImage(WAVE[beat % 8], snap(g.x - 38), snap(y));
       levelup.style.transform = `translate(${Math.round(g.x * A)}px, ${Math.round((wide && H >= 500 ? g.y - 80 : g.y + (wide ? 5 : 12)) * A)}px) translateX(-50%)`;
     };
     let loaded = false, last = '', wides = []; addEventListener('lang', () => { last = ''; wides = []; });
@@ -125,7 +133,8 @@
       const unit = Math.min(w * (wide ? .52 : .9), h * (wide ? .8 : .5)) / 2, far = Math.hypot(a[0] - b[0], a[1] - b[1]), dip = Math.pow(1.15 / Math.min(a[2], b[2]), Math.sin(k * Math.PI) * clamp(far / 60));
       const intro = calm ? 1 : ease(seg(p, 0, .5 / N)), zoom = lerp(1, a[2] * Math.pow(b[2] / a[2], k) * (Math.min(a[2], b[2]) > 1.2 ? dip : 1), intro);
       const v = { cx: Math.round(w * (wide ? .66 : .5)), cy: Math.round(h * (wide ? .53 + (H < 500 ? .19 * clamp(1.4 - Math.abs(u - MILE)) : 0) : .33)), /* on a phone held sideways the globe sinks a little, to leave room for Gio */ R: unit * zoom, lat: lerp(a[0], b[0], k), lon: lerp(a[1], b[1], k) - (1 - intro) * 150 };
-      const near = k < .5 ? i : i + 1, key = [v.R.toFixed(1), v.lat.toFixed(2), v.lon.toFixed(2), near, w, h, Math.abs(u - MILE) < .6 || Math.abs(u - REG) < .8 ? u.toFixed(3) : 0].join();
+      clock(u);
+      const near = k < .5 ? i : i + 1, key = [v.R.toFixed(1), v.lat.toFixed(2), v.lon.toFixed(2), near, w, h, Math.abs(u - REG) < .8 ? u.toFixed(3) : 0, here, since < 2600 ? since : Math.floor(since / 110)].join(); // after the fireworks only the waving goes on
       if (key === last) return; last = key;
       const been = new Set(STOPS.slice(0, near).flatMap(s => s[4])), now = new Set(STOPS[near][4]);
       if (near === N - 1) been.forEach(n => now.add(n));
