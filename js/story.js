@@ -93,11 +93,13 @@
     /* the countries Gio covers: name, where the name sits, country number. They light up when the pulse from Dakar reaches them */
     const REGION = [['Mauritania', 21.3, -9.3, 32], ['Mali', 17.8, -2, 18], ['Côte d’Ivoire', 8.6, -6.2, 31], ['Ghana', 6, -.9, 33], ['Burkina Faso', 12.4, -1.8, 26], ['Benin', 9, 2.4, 21], ['Niger', 17.2, 9.5, 27], ['Nigeria', 9.8, 8.4, 29], ['Cameroon', 5, 13, 28], ['Chad', 15, 18.8, 20], ['CAR', 6.6, 20.8, 19], ['DR Congo', -3, 23.5, 30]]
       .map(([name, lat, lon, id]) => ({ name, lat, lon, id, d: Math.hypot(lat - 14.7, (lon + 17.3) * .97) }));
-    const c = $('.map', f.stage), x = c.getContext('2d'), box = $('.pins', f.stage); let A = 4;
+    /* willReadFrequently keeps this canvas in ordinary memory: the globe is made there, and Android phones are slow at moving it to the graphics chip and back for each dot */
+    const c = $('.map', f.stage), x = c.getContext('2d', { willReadFrequently: true }), box = $('.pins', f.stage); let A = 4;
     box.innerHTML = PLACES.map(q => `<span class="pin${q.been ? '' : ' work'}">${q.name}</span>`).join('') + '<b class="levelup">Level up!</b>' + REGION.map(q => `<span class="area">${q.name}</span>`).join(''); const areas = $$('.area', box), count = $('#count'), levelup = $('.levelup', box), labels = $$('.pin', box);
     f.panels.forEach((q, i) => { q.t = [(i + .16) / N, (i + .26) / N, i === N - 1 ? 1.1 : (i + .86) / N, i === N - 1 ? 1.2 : (i + .96) / N]; });
     /* joining IMPACT: Gio drops onto Geneva, plants a flag and sets off fireworks. u counts stops */
     const FIRE = [[-52, -52, '#ffd35a'], [56, -56, '#ff86b6'], [-66, -12, '#7fd0ff'], [68, -16, '#ff9a45'], [6, -76, '#ffd35a']];
+    const WAVE = Array.from({ length: 8 }, (_, i) => { const q = S.sprite('act', { pose: 'wave', f: i, mouth: 'smile' }), k = document.createElement('canvas'); k.width = q.width; k.height = q.height; k.getContext('2d', { willReadFrequently: true }).drawImage(q, 0, 0); return k; });
     const party = (g, u, w, h) => {
       const on = Math.abs(u - MILE) < .5; levelup.style.visibility = on && Math.abs(u - MILE) < .3 ? 'visible' : 'hidden'; if (!on) return;
       const px = (a, b, s, t, col) => { x.fillStyle = col; x.fillRect(Math.round(a), Math.round(b), s, t); };
@@ -108,7 +110,7 @@
       if (up > 2) { px(fx - 1, fy - 1, 4, up + 2, '#070b1f'); px(fx, fy, 2, up, '#f5f5f7'); }
       if (up > 14) { const n = Math.round(20 * seg(t, .1, .28)), wave = j => Math.round(Math.sin(j * .5 + t * 40) * j / 14); for (let j = 1; j <= n; j++) px(fx - j - 1, fy + wave(j) - 1, 3, 14, '#070b1f'); for (let j = 1; j <= n; j++) { px(fx - j, fy + wave(j), 1, 12, '#ffd35a'); if (j > 7 && j < 14) px(fx - j, fy + wave(j) + 3, 1, 6, '#e2662a'); } }
       const hop = Math.abs(Math.sin(seg(t, .25, .85) * Math.PI * 3)) * 7, y = g.y - 64 - hop - (1 - drop * drop) * h - leave * leave * h;
-      x.drawImage(S.sprite('act', { pose: 'wave', f: Math.floor(t * 28) % 8, mouth: 'smile' }), Math.round(g.x - 38), Math.round(y));
+      x.drawImage(WAVE[Math.floor(t * 28) % 8], Math.round(g.x - 38), Math.round(y));
       levelup.style.transform = `translate(${Math.round(g.x * W / w)}px, ${Math.round((wide ? g.y - 80 : g.y + 12) * H / h)}px) translateX(-50%)`;
     };
     let loaded = false, last = '', wides = []; addEventListener('lang', () => { last = ''; wides = []; });
@@ -134,11 +136,11 @@
       (REMOTE[near] || []).forEach(([m, n]) => trail(at(m), at(n), near > i ? seg(k, .5, 1) : 1 - seg(k, 0, .5)));
       if (near >= OUT) { const s = at('Senegal'), t = near > OUT || i >= OUT ? 1 : seg(k, .5, 1); ['Mali', 'CAR', 'Chad', 'Benin'].forEach(n => trail(s, at(n), t)); }
       if (near === N - 1) for (let j = 0; j < PATH.length - 1; j++) trail(at(PATH[j]), at(PATH[j + 1]), 1);
-      const show = (k < .12 || k > .88 ? STOPS[near][3] : []).filter(n => wide || near < N - 1 || !['Mali', 'Chad', 'Benin', 'Somalia', 'Copenhagen'].includes(n)), sx = W / w, sy = H / h;
+      const named = k < .12 || k > .88, show = STOPS[near][3].filter(n => wide || near < N - 1 || !['Mali', 'Chad', 'Benin', 'Somalia', 'Copenhagen'].includes(n)), sx = W / w, sy = H / h;
       PLACES.forEach((q, j) => {
         const s = G.project(v, q.lat, q.lon), on = show.includes(q.name) && s.front && s.x > 0 && s.x < w && s.y > 12 && s.y < h;
         if (s.front && (on || near === N - 1)) { dot(s, 6, '#070b1f'); dot(s, 4, '#fff'); if (!q.been) dot(s, 2, '#070b1f'); }
-        labels[j].style.visibility = on ? 'visible' : 'hidden'; if (on) labels[j].style.transform = `translate(${Math.round(Math.min(s.x * sx, W - (wides[j] = wides[j] || labels[j].offsetWidth) + 4))}px, ${Math.round(s.y * sy)}px)`;
+        labels[j].style.visibility = on && named ? 'visible' : 'hidden'; if (on && named) labels[j].style.transform = `translate(${Math.round(Math.min(Math.round(s.x) * sx, W - (wides[j] = wides[j] || labels[j].offsetWidth) + 4))}px, ${Math.round(Math.round(s.y) * sy)}px)`; // the name moves in step with its square
       });
       party(G.project(v, 46.2, 6.15), u, w, h);
       if (near === REG) {
@@ -241,6 +243,7 @@
   let last = 0, wait = 0, hidden = false;
   addEventListener('room', e => { hidden = !!e.detail; }); // the story rests while a room covers it
   function frame(now) {
+    if (now - last < 10) { requestAnimationFrame(frame); return; } // 120 Hz screens: 60 pictures a second are plenty
     const dt = Math.min(50, now - last); last = now; if (hidden) { requestAnimationFrame(frame); return; }
     if ((wait += dt) > 100) { wait = 0; if (!calm) tick++; }
     films.forEach(f => f.size()); /* measure everything first, then draw: mixing the two makes phones lay out the page again and again */

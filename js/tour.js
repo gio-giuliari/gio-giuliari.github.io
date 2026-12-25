@@ -2,7 +2,7 @@
    Places are matched to photos by the country in photos.js. To add one, add a line to SPOTS. */
 {
   const $ = s => document.querySelector(s), G = Globe, tr = window.tr, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const box = $('#tour'), c = $('#tour-map'), x = c.getContext('2d'), ring = $('#tour-ring'), title = $('#tour-place'), play = $('#tour-play');
+  const box = $('#tour'), c = $('#tour-map'), x = c.getContext('2d', { willReadFrequently: true }), ring = $('#tour-ring'), title = $('#tour-place'), play = $('#tour-play');
   /* in travelling order: country as in photos.js, latitude, longitude */
   const SPOTS = [
     ['Cape Verde', 17.1, -25.1], ['Senegal', 14.7, -17.4], ['Lanzarote, Spain', 29, -13.6], ['Portugal', 37.1, -8.7], ['France', 48.8, 2.4], ['Switzerland', 46.5, 7.5], ['Slovenia', 46.4, 14.1],
@@ -11,7 +11,7 @@
   /* where the photos sit around the globe, in percent of the stage */
   const WIDE = [[22, 19], [78, 81], [90, 50], [10, 50], [78, 19], [22, 81]], SMALL = [[16, 13], [84, 87], [84, 13], [16, 87]];
   const SPIN = 1900, MOVE = 1000, STAY = 4200, clamp = v => Math.min(1, Math.max(0, v)), ease = t => t * t * (3 - 2 * t);
-  let W = 0, H = 0, A = 4, at = 0, from, clock = 0, span = SPIN, shown = false, auto = !calm, open = false, near = true, loaded = false, last = 0, drawn = 0, raf = 0, slots = [], wide = null;
+  let W = 0, H = 0, A = 4, at = 0, from, clock = 0, span = SPIN, shown = false, auto = !calm, open = false, near = true, loaded = false, last = 0, drawn = 0, raf = 0, slots = [], wide = null, gone = null, still = '';
 
   const view = q => ({ lat: q.lat * .6, lon: q.lon });
   const words = () => {
@@ -34,30 +34,35 @@
     q.seen += n; words();
     const next = SPOTS[(at + 1) % SPOTS.length]; for (let i = 0; i < Math.min(slots.length, next.pics.length); i++) new Image().src = small(next.pics[(next.seen + i) % next.pics.length][0]);
   };
-  const travel = i => { from = now(); at = (i + SPOTS.length) % SPOTS.length; clock = 0; span = calm ? 0 : MOVE; hide(); words(); };
+  const travel = i => { gone = shown ? { spot: SPOTS[at], n: ring.children.length } : null; from = now(); at = (i + SPOTS.length) % SPOTS.length; clock = 0; span = calm ? 0 : MOVE; hide(); words(); };
   const now = () => { const to = view(SPOTS[at]), k = span ? ease(clamp(clock / span)) : 1, turn = ((to.lon - from.lon + 540) % 360 + 360) % 360 - 180, d = from.spin ? to.lon - from.lon : turn; return { lat: from.lat + (to.lat - from.lat) * k, lon: from.lon + d * k }; };
-  const start = () => { at = 0; const v = view(SPOTS[0]); from = { lat: 25, lon: v.lon - 560, spin: true }; clock = 0; span = calm ? 0 : SPIN; auto = !calm; hide(); words(); };
+  const start = () => { at = 0; gone = null; still = ''; const v = view(SPOTS[0]); from = { lat: 25, lon: v.lon - 560, spin: true }; clock = 0; span = calm ? 0 : SPIN; auto = !calm; hide(); words(); };
 
   function layout() {
     W = box.clientWidth; H = box.clientHeight; if (!W) return; const was = wide; wide = W >= 700; slots = wide ? WIDE : SMALL; A = wide ? 4 : 3;
     const w = Math.ceil(W / A), h = Math.ceil(H / A);
     /* phones report a new size each time the address bar slides: keep the photos, and redraw only if the globe's own box changed */
-    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; c.style.width = w * A + 'px'; c.style.height = h * A + 'px'; if (loaded && from) paint(); }
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; still = ''; c.style.width = w * A + 'px'; c.style.height = h * A + 'px'; if (loaded && from) paint(); }
     if (shown && was !== wide) show();
   }
   function paint() {
     const w = c.width, h = c.height, grow = from.spin && span ? ease(clamp(clock / span * 1.25)) : 1, v = { ...now(), cx: Math.round(w / 2), cy: Math.round(h / 2), R: Math.max(2, Math.min(h * .4, w * (W >= 700 ? .23 : .36)) * grow) };
+    /* once the globe and its lines have settled there is nothing to redraw, so nothing can flicker */
+    const reach = [...ring.children].map(b => !shown || !b.classList.contains('on') ? 0 : calm ? 1 : clamp((clock - b.since) / 420)), back = !shown && gone && !calm ? 1 - clamp(clock / 280) : 0;
+    const key = [v.lat, v.lon, v.R, at, grow, shown, back, ...reach].join(); if (key === still) return; still = key;
     G.draw(x, v, new Set(), new Set());
     const dot = (a, b, s, col) => { x.fillStyle = col; x.fillRect(Math.round(a - s / 2), Math.round(b - s / 2), s, s); };
     if (grow < 1) return;
-    const q = SPOTS[at], s = G.project(v, q.lat, q.lon), kids = ring.children;
-    if (shown) slots.slice(0, kids.length).forEach(([px, py], i) => { if (!kids[i].classList.contains('on')) return; const k = calm ? 1 : clamp((clock - kids[i].since) / 420), ex = px / 100 * w, ey = py / 100 * h, n = Math.floor(Math.hypot(ex - s.x, ey - s.y) / 4); for (let j = 2; j < n * k; j++) dot(s.x + (ex - s.x) * j / n, s.y + (ey - s.y) * j / n, 1, '#fff'); });
+    const q = SPOTS[at], s = G.project(v, q.lat, q.lon);
+    const line = (o, [px, py], k) => { const a = Math.round(o.x), b = Math.round(o.y), ex = Math.round(px / 100 * w), ey = Math.round(py / 100 * h), n = Math.floor(Math.hypot(ex - a, ey - b) / 4); for (let j = 2; j < n * k; j++) dot(a + (ex - a) * j / n, b + (ey - b) * j / n, 1, '#fff'); };
+    if (shown) reach.forEach((k, i) => { if (k) line(s, slots[i], k); });
+    if (back) { const o = G.project(v, gone.spot.lat, gone.spot.lon); if (o.front) slots.slice(0, gone.n).forEach(q => line(o, q, back)); }
     SPOTS.forEach(o => { const e = G.project(v, o.lat, o.lon); if (e.front && o !== q) { dot(e.x, e.y, 4, '#070b1f'); dot(e.x, e.y, 2, '#fff'); } });
-    if (s.front) { dot(s.x, s.y, calm || Math.floor(clock / 300) % 2 ? 8 : 10, '#070b1f'); dot(s.x, s.y, 6, '#fff'); dot(s.x, s.y, 4, '#ff9a45'); }
+    if (s.front) { dot(s.x, s.y, 8, '#070b1f'); dot(s.x, s.y, 6, '#fff'); dot(s.x, s.y, 4, '#ff9a45'); }
   }
   function frame(t) {
     raf = 0; if (!open || !near || !loaded) return; raf = requestAnimationFrame(frame);
-    clock += Math.min(60, t - last); last = t; if (t - drawn < 30) return; drawn = t; // about 30 pictures a second is plenty for pixel art
+    clock += Math.min(120, t - last); last = t; if (t - drawn < 30) return; drawn = t; // about 30 pictures a second is plenty for pixel art
     if (!shown && clock >= span) { from = { ...view(SPOTS[at]) }; show(); }
     if (auto && shown && clock > span + STAY) travel(at + 1);
     paint();

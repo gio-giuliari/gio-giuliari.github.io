@@ -13,6 +13,37 @@
 
   const eq = (x, t, c) => { R(x, 0, 44, 48, 4, '#0c0c10'); for (let i = 0; i < 12; i++) { const h = 1 + Math.round(1.5 + 1.5 * Math.sin(t * (.35 + hash(i, 1) * .4) + i * 1.7)); R(x, i * 4 + 1, 48 - h, 2, h, c); } };
   const MOODS = [['#6d1a1c', '#d9482b', '#f0a03c', '#3f0f1a'], ['#d99a2b', '#f6d365', '#e2662a', '#b8322a'], ['#16204a', '#2f57a6', '#0d1230', '#86a4dc'], ['#3a2036', '#b0486e', '#e9a0a8', '#2a1230']].map(m => m.map(rgb));
+  /* the parts of the Baeza homage. The left half is worked out once and mirrored, so the figure and its crown always belong together */
+  const BAEZA = {
+    make() {
+      const layer = f => { const c = document.createElement('canvas'); c.width = 84; c.height = 100; f(c.getContext('2d', { willReadFrequently: true })); return c; };
+      this.back = layer(x => {
+        const G = ['#3a0f24', '#4a1328', '#5c1a30', '#6e2238'].map(rgb);
+        pixels(x, 84, 100, (a, b) => { const d = Math.hypot(a - 41.5, b - 44), k = 3.3 - d / 19 + (hash(a, b) - .5) * .7; return G[Math.max(0, Math.min(3, Math.floor(k)))]; });
+        for (let b = 0; b < 100; b++) for (let a = 0; a < 84; a++) { const d = Math.hypot(a - 41.5, b - 44); if (d > 27.5 && d < 29.6) R(x, a, b, 1, 1, a + b < 78 ? '#f0b860' : '#c98a4a'); }
+      });
+      this.body = layer(x => {
+        const shape = (a, b) => { const k = Math.abs(a - 41.5); return (k / 10.5) ** 2 + ((b - 46) / 13.5) ** 2 < 1 || (k < 4.6 + Math.max(0, b - 68) * .5 && b > 56 && b < 80) || (k / 31) ** 2 + ((b - 101) / 25) ** 2 < 1; };
+        for (let b = 0; b < 100; b++) for (let a = 0; a < 84; a++) if (shape(a, b)) {
+          const edge = !shape(a - 1, b) || !shape(a + 1, b) || !shape(a, b - 1), under = b > 58 && b < 63 && Math.abs(a - 41.5) < 6, lit = a < 41 - (b < 60 ? 3 : 10) + hash(a, b) * 3;
+          R(x, a, b, 1, 1, edge ? '#0d1a22' : under ? '#17303a' : lit ? '#2f6466' : a > 48 + hash(b, a) * 3 ? '#1a3843' : '#245058');
+        }
+        [35, 45].forEach(a => { R(x, a - 1, 46, 1, 1, '#f0b860'); R(x, a, 47, 4, 1, '#f0b860'); R(x, a + 4, 46, 1, 1, '#f0b860'); }); /* closed eyes */
+        R(x, 41, 48, 2, 4, '#1a3843'); R(x, 40, 52, 4, 1, '#17303a'); R(x, 39, 55, 6, 1, '#c98a4a'); R(x, 40, 56, 4, 1, '#a8643c');
+        [[35, 50], [37, 51], [46, 51], [48, 50]].forEach(([a, b]) => R(x, a, b, 1, 1, '#c98a4a'));
+      });
+      /* start, direction, length, bend, in front of the figure or behind it */
+      const HALF = [[40, 36, -1.72, 30, -.004], [37, 37, -2.0, 35, .002], [35, 39, -2.35, 33, .012], [33, 42, -2.75, 26, .02], [41, 92, -2.3, 24, -.02, 1], [41, 92, -1.85, 15, -.012, 1]];
+      this.vines = HALF.flatMap(([a, b, an, len, bend, front], i) => { const pts = []; for (let k = 0; k < len; k++) { pts.push([a, b, an]); an += bend; a += Math.cos(an); b += Math.sin(an); } return [{ pts, front, i }, { pts: pts.map(([u, v, g]) => [83 - u, v, Math.PI - g]), front, i }]; });
+    },
+    leaf(x, a, b, an, size, c, dark) { const n = Math.round(size); for (let k = 0; k <= n; k++) { const w = Math.sin(Math.PI * Math.min(1, (k + .6) / (n + 1))) * size * .3; for (let s = -w; s <= w; s += .5) R(x, a + Math.cos(an) * k - Math.sin(an) * s, b + Math.sin(an) * k + Math.cos(an) * s, 1, 1, c); } for (let k = 0; k < n; k++) R(x, a + Math.cos(an) * k, b + Math.sin(an) * k, 1, 1, dark); },
+    vine(x, { pts, i }, grow, bloom) {
+      const n = pts.length * grow, C = [['#4f9f62', '#2c6e4a'], ['#7cc474', '#3f8f5a']];
+      for (let k = 0; k < n; k++) R(x, pts[Math.min(pts.length - 1, k)][0], pts[k][1], k < pts.length * .3 ? 2 : 1, 1, '#2c6e4a');
+      for (let k = 5; k < n; k += 6) { const [a, b, an] = pts[k], size = 6 * Math.min(1, (n - k) / 9); if (size > 1) [-1, 1].forEach(d => { const [c, dark] = C[(k + i + (d > 0 ? 1 : 0)) % 2]; this.leaf(x, a, b, an + d * .85, size, c, dark); }); }
+      if (bloom > .05) { const [a, b] = pts[pts.length - 1], k = 2.4 * bloom; for (let j = 0; j < 5; j++) { const g = j * TAU / 5 - TAU / 4; E(x, a + Math.cos(g) * k, b + Math.sin(g) * k, 1.6 * bloom, 1.6 * bloom, j % 2 ? '#f29bb0' : '#f7b6c4'); } R(x, a - .5, b - .5, 2, 2, '#ffd35a'); }
+    }
+  };
   const DRAW = {
     /* soft fields of colour that breathe, and slowly change mood */
     rothko: { w: 84, h: 100, still: 40, f(x, t) {
@@ -33,16 +64,11 @@
       const N = 1500, n = Math.floor(N * go);
       for (let i = 0; i < n; i++) { const row = Math.floor(i / 500), u = i % 500 / 500, a = u * TAU * (5 + row), r = 9 + 3 * Math.sin(u * 7 + row * 2), px = 12 + u * 58 + Math.cos(a) * r * .75, py = 30 + row * 21 + Math.sin(a) * r + Math.sin(u * 5) * 3; R(x, px, py, row === 1 ? 2 : 3, 2, row === 1 ? '#d9657a' : '#b3202c'); if (i % 83 === 0) R(x, px, py, 1, Math.min(22 * hash(i, 9), (n - i) / 14), '#b3202c'); }
     } },
-    /* a quiet figure; vines grow out of it, leaf by leaf, then draw back in */
-    baeza: { w: 84, h: 100, still: 80, f(x, t) {
-      const G = ['#4a1328', '#5c1a30', '#6e2238', '#3a0f24'].map(rgb), Q = ['#17303a', '#1f424a', '#2b5a5c', '#c98a4a', '#122029'].map(rgb);
-      const body = (a, b) => ((a - 42) / 11) ** 2 + ((b - 50) / 14) ** 2 < 1 || (Math.abs(a - 42) < 5 && b > 58 && b < 78) || ((a - 42) / 30) ** 2 + ((b - 101) / 27) ** 2 < 1;
-      pixels(x, 84, 100, (a, b) => { const n = hash(a, b), m = Math.sin(a * .16 + Math.sin(b * .11) * 2) + Math.cos(b * .19); if (body(a, b)) return Q[n > .965 ? 3 : body(a - 2, b - 2) ? (m + n > 1.3 ? 2 : m + n > .2 ? 1 : 0) : 4]; const h = Math.hypot(a - 42, b - 46); return h > 27 && h < 29 && n > .35 ? [201, 138, 74] : G[m + n > 1.6 ? 2 : m + n > .5 ? 1 : m + n > -.8 ? 0 : 3]; });
-      const q = t % 200, grow = q < 80 ? q / 80 : q < 170 ? 1 : 1 - (q - 170) / 30, LEAF = ['#3f8f5a', '#6fbf6a', '#2c6e4a', '#a8d07a'];
-      const vine = (px, py, an, len, s) => { let a = px, b = py; const n = Math.floor(len * grow); for (let i = 0; i < n; i++) { an += Math.sin(i * .28 + s) * .09 + Math.sin(t * .06 + s) * .004; a += Math.cos(an); b += Math.sin(an); R(x, a, b, i < len * .4 ? 2 : 1, 1, '#2c6e4a'); if (i % 5 === 3) { const d = i % 2 ? 1 : -1, k = Math.min(1, (n - i) / 6), u = a + Math.cos(an + d * 1.3) * 3 * k, v = b + Math.sin(an + d * 1.3) * 3 * k; E(x, u, v, 2.6 * k, 1.8 * k, LEAF[(i + s) % 4]); } } if (grow > .9 && s % 2) { E(x, a, b, 2.5, 2.5, '#f29bb0'); R(x, a, b, 1, 1, '#ffd35a'); } };
-      [[-2.75, 26], [-2.4, 34], [-2.05, 38], [-1.72, 41], [-1.4, 40], [-1.08, 38], [-.72, 33], [-.38, 26]].forEach(([an, len], i) => vine(42 + Math.cos(an) * 9, 48 + Math.sin(an) * 11, an, len, i));
-      [[-2.6, 24], [-.5, 24], [-1.9, 14], [-1.2, 14]].forEach(([an, len], i) => vine(42, 88, an, len, i + 9));
-      [[35, 51], [45, 51]].forEach(([a, b]) => { R(x, a, b, 5, 1, '#e0b070'); R(x, a + 1, b + 1, 3, 1, '#e0b070'); }); R(x, 40, 59, 5, 1, '#c98a4a');
+    /* a quiet figure in front of a gold ring; a crown of leaves grows out of it, flowers, then draws back in */
+    baeza: { w: 84, h: 100, still: 110, f(x, t) {
+      if (!BAEZA.back) BAEZA.make();
+      const q = t % 260, ease = k => k * k * (3 - 2 * k), grow = q < 90 ? ease(q / 90) : q < 215 ? 1 : 1 - ease((q - 215) / 45), bloom = q < 80 ? 0 : q < 110 ? (q - 80) / 30 : q < 200 ? 1 : Math.max(0, 1 - (q - 200) / 15);
+      x.drawImage(BAEZA.back, 0, 0); BAEZA.vines.filter(v => !v.front).forEach(v => BAEZA.vine(x, v, grow, bloom)); x.drawImage(BAEZA.body, 0, 0); BAEZA.vines.filter(v => v.front).forEach(v => BAEZA.vine(x, v, grow, bloom));
     } },
     /* music: a mood for each, with a little equaliser along the bottom */
     boniver: { f(x, t) { /* a cabin in the snow */
@@ -127,7 +153,7 @@
     } }
   };
   const all = [...document.querySelectorAll('[data-inspo]')], seen = new Set(); let t = 0;
-  const draw = (c, n) => { const d = DRAW[c.dataset.inspo], w = d.w || 48, h = d.h || 48; if (c.width !== w) { c.width = w; c.height = h; } d.f(c.getContext('2d'), n); };
+  const draw = (c, n) => { const d = DRAW[c.dataset.inspo], w = d.w || 48, h = d.h || 48; if (c.width !== w) { c.width = w; c.height = h; } d.f(c.getContext('2d', { willReadFrequently: true }), n); };
   all.forEach(c => draw(c, DRAW[c.dataset.inspo].still || 6));
   if (!calm) {
     const watch = new IntersectionObserver(es => es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target))); all.forEach(c => watch.observe(c));
