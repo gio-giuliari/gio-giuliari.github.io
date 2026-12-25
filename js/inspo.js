@@ -15,6 +15,14 @@
   const MOODS = [['#6d1a1c', '#d9482b', '#f0a03c', '#3f0f1a'], ['#d99a2b', '#f6d365', '#e2662a', '#b8322a'], ['#16204a', '#2f57a6', '#0d1230', '#86a4dc'], ['#3a2036', '#b0486e', '#e9a0a8', '#2a1230']].map(m => m.map(rgb));
   /* the parts of the Baeza homage. The left half is worked out once and mirrored, so the figure and its crown always belong together */
   const BAEZA = {
+    /* the film is 180 growing frames and 20 flowering ones. Each is drawn once, in quiet moments, and then only shown */
+    GROW: 180, BLOOM: 20, on: -1, frames: [],
+    frame(k) {
+      if (this.frames[k]) return this.frames[k]; if (!this.back) this.make();
+      const c = document.createElement('canvas'), g = Math.min(1, k / this.GROW), grow = .12 + .88 * g * (2 - g), bloom = Math.max(0, k - this.GROW) / this.BLOOM; c.width = 84; c.height = 100; const x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(this.back, 0, 0); this.vines.forEach(v => v.front || this.vine(x, v, grow, bloom)); x.drawImage(this.body, 0, 0); this.vines.forEach(v => v.front && this.vine(x, v, grow, bloom)); return this.frames[k] = c;
+    },
+    prepare(k = 0) { if (k > this.GROW + this.BLOOM) return; const idle = window.requestIdleCallback || (f => setTimeout(f, 60)); idle(() => { this.frame(k); this.prepare(k + 1); }); },
     make() {
       const layer = f => { const c = document.createElement('canvas'); c.width = 84; c.height = 100; f(c.getContext('2d', { willReadFrequently: true })); return c; };
       this.back = layer(x => {
@@ -65,10 +73,9 @@
       for (let i = 0; i < n; i++) { const row = Math.floor(i / 500), u = i % 500 / 500, a = u * TAU * (5 + row), r = 9 + 3 * Math.sin(u * 7 + row * 2), px = 12 + u * 58 + Math.cos(a) * r * .75, py = 30 + row * 21 + Math.sin(a) * r + Math.sin(u * 5) * 3; R(x, px, py, row === 1 ? 2 : 3, 2, row === 1 ? '#d9657a' : '#b3202c'); if (i % 83 === 0) R(x, px, py, 1, Math.min(22 * hash(i, 9), (n - i) / 14), '#b3202c'); }
     } },
     /* a quiet figure in front of a gold ring; a crown of leaves grows out of it, flowers, then draws back in */
-    baeza: { w: 84, h: 100, still: 110, f(x, t) {
-      if (!BAEZA.back) BAEZA.make();
-      const q = t % 260, ease = k => k * k * (3 - 2 * k), grow = q < 90 ? ease(q / 90) : q < 215 ? 1 : 1 - ease((q - 215) / 45), bloom = q < 80 ? 0 : q < 110 ? (q - 80) / 30 : q < 200 ? 1 : Math.max(0, 1 - (q - 200) / 15);
-      x.drawImage(BAEZA.back, 0, 0); BAEZA.vines.filter(v => !v.front).forEach(v => BAEZA.vine(x, v, grow, bloom)); x.drawImage(BAEZA.body, 0, 0); BAEZA.vines.filter(v => v.front).forEach(v => BAEZA.vine(x, v, grow, bloom));
+    baeza: { w: 84, h: 100, still: 80, f(x, t) {
+      const N = BAEZA.GROW, M = BAEZA.BLOOM, up = t * 100 % 19500 / 25, n = up < N + M ? up : up < 600 ? N + M : up < 600 + M ? N + M - (up - 600) : Math.max(0, N - (up - 600 - M) * 1.5);
+      const k = Math.round(n); if (k === BAEZA.on) return; BAEZA.on = k; x.drawImage(BAEZA.frame(k), 0, 0);
     } },
     /* music: a mood for each, with a little equaliser along the bottom */
     boniver: { f(x, t) { /* a cabin in the snow */
@@ -157,6 +164,11 @@
   all.forEach(c => draw(c, DRAW[c.dataset.inspo].still || 6));
   if (!calm) {
     const watch = new IntersectionObserver(es => es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target))); all.forEach(c => watch.observe(c));
-    setInterval(() => { if (document.hidden || document.querySelector('dialog[open]')) return; t++; seen.forEach(c => draw(c, t)); }, 100);
+    const busy = () => document.hidden || document.querySelector('dialog[open]'), film = all.find(c => c.dataset.inspo === 'baeza'); let start = 0;
+    setInterval(() => { if (busy()) return; t++; [...seen].forEach((c, i) => { if (c !== film && (!DRAW[c.dataset.inspo].w || (i + t) % 2)) draw(c, t); }); /* the two big ones take turns */ }, 100);
+    /* this one runs smoothly, on the screen's own clock, and starts from the beginning when it comes into view */
+    if (film) { let going = false; const run = now => { if (!seen.has(film)) { going = false; return; } if (!busy()) draw(film, (now - start) / 100); requestAnimationFrame(run); };
+      new IntersectionObserver(([e]) => { if (e.isIntersecting && !going) { going = true; seen.add(film); start = performance.now(); requestAnimationFrame(run); } }).observe(film);
+      new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); BAEZA.prepare(); } }, { rootMargin: '3000px' }).observe(film); }
   }
 }

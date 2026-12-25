@@ -3,14 +3,17 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, seg = (p, a, b) => clamp((p - a) / (b - a)), ease = t => t * t * (3 - 2 * t);
   const S = Sprites, G = Globe, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W, H, hs, wide, bar = 0, tick = 0; // bar: how much of a scene a phone's address bar covers
+  let W, H, hs, wide, bar = 0, tick = 0, Y = scrollY, end = 0; // bar: how much of a scene a phone's address bar covers
   const probe = document.createElement('div'); probe.id = 'probe'; document.body.append(probe);
 
   /* ---------- shared pieces ---------- */
   const PICS = PHOTOS.slice(0, 6).map(([file, title, where]) => { const im = new Image(); im.src = `photos/${file}.jpg`; return { im, text: `${title}, ${where}` }; }), tr = window.tr;
   /* the camera dives into the last photo, so a full-size copy replaces it once the page has loaded */
   addEventListener('load', () => { const im = new Image(), use = () => { PICS[5].im = im; $$('.eye canvas').forEach(c => { if (c.dataset.n === '5') delete c.dataset.n; }); }; im.src = 'photos/river-mouth-large.jpg'; im.decode().then(use, () => {}); });
-  $$('.stars').forEach((e, k) => { const r = S.rng(5 + k); e.innerHTML = Array.from({ length: 90 }, (_, i) => `<i class="star${i % 8 ? '' : ' big'}" style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 100).toFixed(1)}%;animation-delay:-${(r() * 2.6).toFixed(1)}s"></i>`).join(''); });
+  /* the night sky: 90 stars on three small canvases that take turns to dim. One moving element per star is too much for a phone */
+  const SKIES = $$('.stars').map((e, k) => { const g = [0, 1, 2].map(() => { const c = document.createElement('canvas'); c.className = 'px'; e.append(c); return c; }), q = S.rng(5 + k); return { g, dots: Array.from({ length: 90 }, (_, i) => [q(), q(), i % 8 === 0]) }; });
+  const starry = () => SKIES.forEach(({ g, dots }) => { const u = Math.max(3, hs - 2) * .5, w = Math.ceil(W / u), h = Math.ceil(H / u), xs = g.map(c => { c.width = w; c.height = h; c.style.width = w * u + 'px'; c.style.height = h * u + 'px'; return c.getContext('2d'); }); dots.forEach(([a, b, big], i) => { const x = xs[i % 3], X = Math.floor(a * w), Y = Math.floor(b * h); if (big) { x.fillStyle = '#b9c6ff'; x.fillRect(X - 1, Y, 3, 1); x.fillRect(X, Y - 1, 1, 3); } x.fillStyle = '#fff'; x.fillRect(X, Y, 1, 1); }); });
+  const twinkle = () => SKIES.forEach(({ g }) => g.forEach((c, i) => { const o = calm || (tick + i * 9) % 26 < 17 ? '1' : '.2'; if (c.style.opacity !== o) c.style.opacity = o; }));
   class Head {
     constructor(el) {
       this.el = el; const tag = (t, s) => `<span class="tag" style="${s}">${t}</span>`;
@@ -33,8 +36,8 @@
     constructor(sel, rest) { this.el = $(sel); this.stage = $('.stage', this.el); this.rest = rest; this.p = 0; this.panels = $$('.panel', this.stage).map(e => ({ e, t: e.dataset.in.split(',').map(Number) })); films.push(this); }
     size() { this.top = this.el.offsetTop; this.tall = this.el.offsetHeight; }
     span() { return this.tall - H; }
-    want() { const v = clamp((scrollY - this.top) / this.span()); return calm ? this.rest.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a) : v; }
-    near() { const y = this.top - scrollY; return y + this.tall > -80 && y < H + 80; }
+    want() { const v = clamp((Y - this.top) / this.span()); return calm ? this.rest.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a) : v; }
+    near() { const y = this.top - Y; return y + this.tall > -80 && y < H + 80; }
     show() { this.panels.forEach(q => { const { e, t: [a, b, c, d] } = q, o = seg(this.p, a, b) * (1 - seg(this.p, c, d)); if (o === q.o) return; q.o = o; e.style.setProperty('--o', o); e.style.visibility = o > .02 ? 'visible' : 'hidden'; }); }
     layout() {} render() {}
   }
@@ -93,8 +96,7 @@
     /* the countries Gio covers: name, where the name sits, country number. They light up when the pulse from Dakar reaches them */
     const REGION = [['Mauritania', 21.3, -9.3, 32], ['Mali', 17.8, -2, 18], ['Côte d’Ivoire', 8.6, -6.2, 31], ['Ghana', 6, -.9, 33], ['Burkina Faso', 12.4, -1.8, 26], ['Benin', 9, 2.4, 21], ['Niger', 17.2, 9.5, 27], ['Nigeria', 9.8, 8.4, 29], ['Cameroon', 5, 13, 28], ['Chad', 15, 18.8, 20], ['CAR', 6.6, 20.8, 19], ['DR Congo', -3, 23.5, 30]]
       .map(([name, lat, lon, id]) => ({ name, lat, lon, id, d: Math.hypot(lat - 14.7, (lon + 17.3) * .97) }));
-    /* willReadFrequently keeps this canvas in ordinary memory: the globe is made there, and Android phones are slow at moving it to the graphics chip and back for each dot */
-    const c = $('.map', f.stage), x = c.getContext('2d', { willReadFrequently: true }), box = $('.pins', f.stage); let A = 4;
+    const c = $('.map', f.stage), x = c.getContext('2d'), globe = G.painter(c, () => { last = ''; }), box = $('.pins', f.stage); let A = 4; const snap = v => Math.round(v * A) / A;
     box.innerHTML = PLACES.map(q => `<span class="pin${q.been ? '' : ' work'}">${q.name}</span>`).join('') + '<b class="levelup">Level up!</b>' + REGION.map(q => `<span class="area">${q.name}</span>`).join(''); const areas = $$('.area', box), count = $('#count'), levelup = $('.levelup', box), labels = $$('.pin', box);
     f.panels.forEach((q, i) => { q.t = [(i + .16) / N, (i + .26) / N, i === N - 1 ? 1.1 : (i + .86) / N, i === N - 1 ? 1.2 : (i + .96) / N]; });
     /* joining IMPACT: Gio drops onto Geneva, plants a flag and sets off fireworks. u counts stops */
@@ -102,7 +104,7 @@
     const WAVE = Array.from({ length: 8 }, (_, i) => { const q = S.sprite('act', { pose: 'wave', f: i, mouth: 'smile' }), k = document.createElement('canvas'); k.width = q.width; k.height = q.height; k.getContext('2d', { willReadFrequently: true }).drawImage(q, 0, 0); return k; });
     const party = (g, u, w, h) => {
       const on = Math.abs(u - MILE) < .5; levelup.style.visibility = on && Math.abs(u - MILE) < .3 ? 'visible' : 'hidden'; if (!on) return;
-      const px = (a, b, s, t, col) => { x.fillStyle = col; x.fillRect(Math.round(a), Math.round(b), s, t); };
+      const px = (a, b, s, t, col) => { x.fillStyle = col; x.fillRect(snap(a), snap(b), s, t); };
       const drop = seg(u, MILE - .42, MILE - .2), leave = seg(u, MILE + .32, MILE + .5), t = seg(u, MILE - .2, MILE + .3), size = Math.min(1, w / 230);
       const ring = seg(t, 0, .45); if (ring > 0 && ring < 1) for (let j = 0; j < 32; j++) { const a = j * Math.PI / 16; px(g.x + Math.cos(a) * ring * 62, g.y + Math.sin(a) * ring * 24, 2, 2, '#fff'); }
       FIRE.forEach(([a, b, col], n) => { const s = seg(t, n * .14, n * .14 + .42); if (s <= 0 || s >= 1) return; const q = s < .7 ? 3 : 2; for (let j = 0; j < 12; j++) { const d = j * Math.PI / 6, r = (1 - (1 - s) * (1 - s)) * 20; [1, .55].forEach(m => px(g.x + a * size + Math.cos(d) * r * m, g.y + b * size + Math.sin(d) * r * m + s * s * 6, m === 1 ? q : 2, m === 1 ? q : 2, m === 1 ? col : '#fff')); } });
@@ -110,42 +112,42 @@
       if (up > 2) { px(fx - 1, fy - 1, 4, up + 2, '#070b1f'); px(fx, fy, 2, up, '#f5f5f7'); }
       if (up > 14) { const n = Math.round(20 * seg(t, .1, .28)), wave = j => Math.round(Math.sin(j * .5 + t * 40) * j / 14); for (let j = 1; j <= n; j++) px(fx - j - 1, fy + wave(j) - 1, 3, 14, '#070b1f'); for (let j = 1; j <= n; j++) { px(fx - j, fy + wave(j), 1, 12, '#ffd35a'); if (j > 7 && j < 14) px(fx - j, fy + wave(j) + 3, 1, 6, '#e2662a'); } }
       const hop = Math.abs(Math.sin(seg(t, .25, .85) * Math.PI * 3)) * 7, y = g.y - 64 - hop - (1 - drop * drop) * h - leave * leave * h;
-      x.drawImage(WAVE[Math.floor(t * 28) % 8], Math.round(g.x - 38), Math.round(y));
-      levelup.style.transform = `translate(${Math.round(g.x * W / w)}px, ${Math.round((wide ? g.y - 80 : g.y + 12) * H / h)}px) translateX(-50%)`;
+      x.drawImage(WAVE[Math.floor(t * 28) % 8], snap(g.x - 38), snap(y));
+      levelup.style.transform = `translate(${Math.round(g.x * A)}px, ${Math.round((wide && H >= 500 ? g.y - 80 : g.y + (wide ? 5 : 12)) * A)}px) translateX(-50%)`;
     };
     let loaded = false, last = '', wides = []; addEventListener('lang', () => { last = ''; wides = []; });
     G.ready.then(() => { loaded = true; last = ''; }, () => box.remove());
-    f.layout = () => { A = Math.max(3, Math.round(Math.sqrt(W * H / 57600))); /* about the same number of art pixels on every screen */ c.width = Math.ceil(W / A); c.height = Math.ceil(H / A); last = ''; };
+    f.layout = () => { A = Math.max(3, Math.round(Math.sqrt(W * H / 57600))); /* about the same number of art pixels on every screen */ const w = Math.ceil(W / A), h = Math.ceil(H / A); c.art = [w, h]; c.width = w * A; c.height = h * A; c.style.width = w * A + 'px'; c.style.height = h * A + 'px'; x.setTransform(A, 0, 0, A, 0, 0); x.imageSmoothingEnabled = false; last = ''; };
     f.pos = i => (i + .5) / N;
     f.render = p => {
       if (!loaded) return;
-      const u = p * N - .5, i = clamp(Math.floor(u), 0, N - 2), k = ease(seg(u - i, .3, .7)), a = STOPS[i], b = STOPS[i + 1], w = c.width, h = c.height;
+      const u = p * N - .5, i = clamp(Math.floor(u), 0, N - 2), k = ease(seg(u - i, .3, .7)), a = STOPS[i], b = STOPS[i + 1], [w, h] = c.art;
       const unit = Math.min(w * (wide ? .52 : .9), h * (wide ? .8 : .5)) / 2, far = Math.hypot(a[0] - b[0], a[1] - b[1]), dip = Math.pow(1.15 / Math.min(a[2], b[2]), Math.sin(k * Math.PI) * clamp(far / 60));
       const intro = calm ? 1 : ease(seg(p, 0, .5 / N)), zoom = lerp(1, a[2] * Math.pow(b[2] / a[2], k) * (Math.min(a[2], b[2]) > 1.2 ? dip : 1), intro);
-      const v = { cx: Math.round(w * (wide ? .66 : .5)), cy: Math.round(h * (wide ? .53 : .33)), R: unit * zoom, lat: lerp(a[0], b[0], k), lon: lerp(a[1], b[1], k) - (1 - intro) * 150 };
+      const v = { cx: Math.round(w * (wide ? .66 : .5)), cy: Math.round(h * (wide ? .53 + (H < 500 ? .19 * clamp(1.4 - Math.abs(u - MILE)) : 0) : .33)), /* on a phone held sideways the globe sinks a little, to leave room for Gio */ R: unit * zoom, lat: lerp(a[0], b[0], k), lon: lerp(a[1], b[1], k) - (1 - intro) * 150 };
       const near = k < .5 ? i : i + 1, key = [v.R.toFixed(1), v.lat.toFixed(2), v.lon.toFixed(2), near, w, h, Math.abs(u - MILE) < .6 || Math.abs(u - REG) < .8 ? u.toFixed(3) : 0].join();
       if (key === last) return; last = key;
       const been = new Set(STOPS.slice(0, near).flatMap(s => s[4])), now = new Set(STOPS[near][4]);
       if (near === N - 1) been.forEach(n => now.add(n));
       const pulse = calm ? 60 : seg(u, REG - .3, REG + .15) * 60, pop = new Set();
       if (near === REG) REGION.forEach(q => { if (pulse < q.d) now.delete(q.id); else if (pulse < q.d + 5) pop.add(q.id); });
-      G.draw(x, v, been, now, pop);
-      const dot = (q, s, col) => { x.fillStyle = col; x.fillRect(Math.round(q.x - s / 2), Math.round(q.y - s / 2), s, s); };
+      globe(x, v, been, now, pop);
+      const dot = (q, s, col) => { x.fillStyle = col; x.fillRect(snap(q.x - s / 2), snap(q.y - s / 2), s, s); };
       const trail = (m, n, upto, plane) => { const steps = 44; let end; for (let j = 0; j <= steps * upto; j++) { const t = j / steps, q = G.project(v, lerp(m.lat, n.lat, t) + Math.sin(t * Math.PI) * Math.hypot(m.lat - n.lat, m.lon - n.lon) * .12, lerp(m.lon, n.lon, t)); if (q.front) { if (j % 2 === 0) dot(q, 1, '#fff'); end = q; } } if (plane && end) { dot(end, 7, '#070b1f'); dot(end, 5, '#fff'); } };
       if (i < PATH.length - 1 && PATH[i] !== PATH[i + 1]) trail(at(PATH[i]), at(PATH[i + 1]), k, k > .02 && k < .98);
       (REMOTE[near] || []).forEach(([m, n]) => trail(at(m), at(n), near > i ? seg(k, .5, 1) : 1 - seg(k, 0, .5)));
       if (near >= OUT) { const s = at('Senegal'), t = near > OUT || i >= OUT ? 1 : seg(k, .5, 1); ['Mali', 'CAR', 'Chad', 'Benin'].forEach(n => trail(s, at(n), t)); }
       if (near === N - 1) for (let j = 0; j < PATH.length - 1; j++) trail(at(PATH[j]), at(PATH[j + 1]), 1);
-      const named = k < .12 || k > .88, show = STOPS[near][3].filter(n => wide || near < N - 1 || !['Mali', 'Chad', 'Benin', 'Somalia', 'Copenhagen'].includes(n)), sx = W / w, sy = H / h;
+      const named = k < .12 || k > .88, show = STOPS[near][3].filter(n => wide || near < N - 1 || !['Mali', 'Chad', 'Benin', 'Somalia', 'Copenhagen'].includes(n)), sx = A, sy = A;
       PLACES.forEach((q, j) => {
         const s = G.project(v, q.lat, q.lon), on = show.includes(q.name) && s.front && s.x > 0 && s.x < w && s.y > 12 && s.y < h;
         if (s.front && (on || near === N - 1)) { dot(s, 6, '#070b1f'); dot(s, 4, '#fff'); if (!q.been) dot(s, 2, '#070b1f'); }
-        labels[j].style.visibility = on && named ? 'visible' : 'hidden'; if (on && named) labels[j].style.transform = `translate(${Math.round(Math.min(Math.round(s.x) * sx, W - (wides[j] = wides[j] || labels[j].offsetWidth) + 4))}px, ${Math.round(Math.round(s.y) * sy)}px)`; // the name moves in step with its square
+        labels[j].style.visibility = on && named ? 'visible' : 'hidden'; if (on && named) labels[j].style.transform = `translate(${Math.round(Math.min(snap(s.x) * sx, W - (wides[j] = wides[j] || labels[j].offsetWidth) + 4))}px, ${Math.round(snap(s.y) * sy)}px)`; // the name moves in step with its square
       });
       party(G.project(v, 46.2, 6.15), u, w, h);
       if (near === REG) {
         [0, 9, 18].forEach((lag, n) => { const r = pulse - lag; if (r > 0 && pulse < 60) for (let j = 0; j < 72; j++) { const e = j * Math.PI / 36, s = G.project(v, 14.7 + r * Math.cos(e), -17.3 + r * Math.sin(e)); if (s.front) dot(s, n ? 1 : 2, n ? '#ffd35a' : '#fff'); } });
-        const n = REGION.filter(q => pulse >= q.d).length; count.textContent = `${n} ${tr(n === 1 ? 'country' : 'countries')}`;
+        const n = REGION.filter(q => pulse >= q.d).length; say(count, `${n} ${tr(n === 1 ? 'country' : 'countries')}`);
       }
       REGION.forEach((q, j) => {
         const on = near === REG && Math.abs(u - REG) < .34 && pulse >= q.d; areas[j].style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
@@ -168,7 +170,7 @@
   /* ---------- 4. the rest of the body: hands, then legs ---------- */
   {
     /* times below run from 0 to T, as in the page's data-in for this section */
-    const T = .93, f = new Film('#body', [.05, .2, .31, .41, .51, .63, .745, .84, .92].map(v => v / T)), head = new Head($('.head', f.stage)), c = $('.map', f.stage), x = c.getContext('2d');
+    const T = .93, f = new Film('#body', [.08, .2, .31, .41, .51, .63, .745, .84, .92].map(v => v / T)), head = new Head($('.head', f.stage)), c = $('.map', f.stage), x = c.getContext('2d');
     f.panels.forEach(q => { q.t = q.t.map(v => v / T); });
     let s, w, h, gy, keys;
     const R = (a, b, ww, hh, col) => { x.fillStyle = col; x.fillRect(Math.round(a), Math.round(b), Math.round(ww), Math.round(hh)); };
@@ -237,18 +239,26 @@
   $$('[data-go]').forEach(a => a.addEventListener('click', e => { const [sel, p] = a.dataset.go.split(','), f = films.find(q => q.el.id === sel); if (f) { e.preventDefault(); go(f, +p); } }));
   function layout() { /* phones call this each time the address bar slides; the scenes only change when their own size does */
     if (films[0].stage.clientWidth === W && films[0].stage.clientHeight === H && probe.offsetHeight === bar) return;
-    const st = films[0].stage; W = st.clientWidth; H = st.clientHeight; bar = probe.offsetHeight; wide = W >= 900; document.documentElement.classList.toggle('short', H <= 760); hs = Math.max(3, Math.floor(Math.min(W * .8, H * .62) / 64));
-    document.documentElement.style.setProperty('--hs', hs + 'px'); document.documentElement.style.setProperty('--s', Math.max(3, hs - 2) + 'px'); films.forEach(f => f.layout());
+    const turned = W && W !== films[0].stage.clientWidth, marks = () => [0, ...films.flatMap(f => [f.top, f.top + f.tall - H]), end], old = turned && marks(), was = Y;
+    const st = films[0].stage; W = st.clientWidth; H = st.clientHeight; bar = probe.offsetHeight; wide = W >= 900 || W > H * 1.3; document.documentElement.classList.toggle('short', H <= 760); hs = Math.max(3, Math.floor(Math.min(W * .8, H * .62) / 64));
+    document.documentElement.style.setProperty('--hs', hs + 'px'); document.documentElement.style.setProperty('--s', Math.max(3, hs - 2) + 'px'); starry(); films.forEach(f => f.layout());
+    if (turned) { /* the phone was turned: stay at the same moment of the story, although the page now has another length */
+      films.forEach(f => f.size()); end = document.documentElement.scrollHeight - innerHeight; const now = marks(); old[old.length - 1] = Math.max(old[old.length - 1], old[old.length - 2] + 1); let i = 0; while (i < old.length - 2 && was > old[i + 1]) i++;
+      const to = now[i] + (now[i + 1] - now[i]) * clamp((was - old[i]) / (old[i + 1] - old[i])), jump = () => { scrollTo({ top: to, behavior: 'instant' }); Y = scrollY; films.forEach(f => { f.p = f.want(); }); }; jump(); requestAnimationFrame(jump);
+    }
   }
   let last = 0, wait = 0, hidden = false;
-  addEventListener('room', e => { hidden = !!e.detail; }); // the story rests while a room covers it
+  addEventListener('room', e => { hidden = !!e.detail; document.documentElement.classList.toggle('away', hidden); }); // the story rests while a room covers it
   function frame(now) {
     if (now - last < 10) { requestAnimationFrame(frame); return; } // 120 Hz screens: 60 pictures a second are plenty
     const dt = Math.min(50, now - last); last = now; if (hidden) { requestAnimationFrame(frame); return; }
-    if ((wait += dt) > 100) { wait = 0; if (!calm) tick++; }
-    films.forEach(f => f.size()); /* measure everything first, then draw: mixing the two makes phones lay out the page again and again */
+    if ((wait += dt) > 100) { wait = 0; if (!calm) { tick++; twinkle(); } }
+    Y = scrollY; // read once, before anything is drawn
     films.forEach(f => { const v = f.want(), d = v - f.p; if (!f.near()) { f.p = v; return; } f.p = calm || Math.abs(d) < .0002 ? v : f.p + d * (1 - Math.exp(-dt / 110)); f.show(); f.render(f.p); });
     requestAnimationFrame(frame);
   }
-  addEventListener('resize', layout); layout(); films.forEach(f => { f.size(); f.p = f.want(); }); requestAnimationFrame(frame);
+  addEventListener('resize', layout); layout(); films.forEach(f => { f.size(); f.p = f.want(); });
+  /* where the scenes sit on the page is measured only when the page changes size, not for every picture */
+  const sized = new ResizeObserver(() => { if (films[0].stage.clientWidth !== W) return; films.forEach(f => f.size()); end = document.documentElement.scrollHeight - innerHeight; }); sized.observe(document.body); films.forEach(f => sized.observe(f.el));
+  const rest = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting))); $$('.film').forEach(e => rest.observe(e));  requestAnimationFrame(frame);
 }

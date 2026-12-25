@@ -41,5 +41,48 @@
     const a = lat * D, b = (lon - v.lon) * D, s0 = Math.sin(v.lat * D), c0 = Math.cos(v.lat * D);
     return { x: v.cx + v.R * Math.cos(a) * Math.sin(b), y: v.cy - v.R * (c0 * Math.sin(a) - s0 * Math.cos(a) * Math.cos(b)), front: s0 * Math.sin(a) + c0 * Math.cos(a) * Math.cos(b) > .05 };
   }
-  window.Globe = { ready, draw, project };
+  /* The same picture made by the graphics chip, which even a slow phone does in no time. A canvas for it goes right under c, and c keeps the dots and lines.
+     Returns paint(ctx, v, been, now, pop). Without a usable chip, or if the phone takes it away, draw() above fills that canvas instead. */
+  const FRAG = `precision highp float;
+    uniform sampler2D map, pal; uniform vec2 size, mid; uniform float R, lon, s0, c0, glow, lined;
+    float turn(float a, float b) { float p = abs(a), q = abs(b), t = min(p, q) / max(max(p, q), 1e-9), s = t * t, o = ((-.0464964749 * s + .15931422) * s - .327622764) * s * t + t; if (p > q) o = 1.5707963 - o; if (b < 0.) o = 3.1415927 - o; return (a < 0. ? -o : o) * 57.2957795; }
+    float at(vec2 d) { float q = dot(d, d); if (q > 1.) return 0.; float z = sqrt(1. - q), s = clamp(z * s0 + d.y * c0, -1., 1.), lat = turn(s, sqrt(1. - s * s)), o = lon + turn(d.x, z * c0 - d.y * s0);
+      vec2 uv = vec2((floor(mod((o + 180.) * 4., 1440.)) + .5) / 1440., (clamp(floor((90. - lat) * 4.), 0., 719.) + .5) / 720.); return floor(texture2D(map, uv).r * 255. + .5); }
+    vec4 col(float id) { return texture2D(pal, vec2((id + .5) / 64., .5)); }
+    void main() {
+      vec2 px = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y), d = vec2(px.x - mid.x, mid.y - px.y) / R; float q = dot(d, d);
+      if (q > 1.) { gl_FragColor = q < glow * glow ? vec4(.4353, .7059, .9412, 1.) : vec4(0.); return; }
+      float id = at(d), z = sqrt(1. - q), k = z < .28 ? .5 : z < .5 ? .78 : 1.; vec4 c = col(id);
+      if (lined > .5 && c.a > .75 && k > .9) { float l = at(d - vec2(1. / R, 0.)), u = at(d + vec2(0., 1. / R)); if ((l != id && col(l).a > .75) || (u != id && col(u).a > .75)) k = .78; }
+      gl_FragColor = vec4(c.rgb * k, 1.);
+    }`;
+  function painter(c, again = () => {}) {
+    let g, gl = null, flat = null, U = null, last = '';
+    const fresh = () => { if (g) g.remove(); g = document.createElement('canvas'); g.className = c.className + ' ground'; g.setAttribute('aria-hidden', 'true'); c.before(g); last = ''; };
+    const plain = () => { gl = null; fresh(); flat = g.getContext('2d', { willReadFrequently: true }); };
+    const make = () => {
+      g.addEventListener('webglcontextlost', () => { plain(); again(); }, { once: true }); // phones do this to pages left in the background
+      gl = g.getContext('webgl', { alpha: true, antialias: false, depth: false, premultipliedAlpha: true, failIfMajorPerformanceCaveat: true }); if (!gl) return false;
+      const hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT); if (!hp || hp.precision < 23 || gl.getParameter(gl.MAX_TEXTURE_SIZE) < TW) return false;
+      const p = gl.createProgram(); [[gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }'], [gl.FRAGMENT_SHADER, FRAG]].forEach(([t, s]) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(p, o); });
+      gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return false; gl.useProgram(p);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      const tx = (unit, w, h, f, data) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, f, w, h, 0, f, gl.UNSIGNED_BYTE, data); [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b)); };
+      tx(0, TW, TH, gl.LUMINANCE, tex); tx(1, 64, 1, gl.RGBA, null);
+      U = {}; ['map', 'pal', 'size', 'mid', 'R', 'lon', 's0', 'c0', 'glow', 'lined'].forEach(n => { U[n] = gl.getUniformLocation(p, n); }); gl.uniform1i(U.map, 0); gl.uniform1i(U.pal, 1); return true;
+    };
+    const paint = (ctx, v, been, now, pop = now) => {
+      if (!g) { fresh(); let ok = false; try { ok = make(); } catch (e) { /* no chip */ } if (!ok) plain(); } else if (gl && gl.isContextLost()) plain();
+      const [w, h] = c.art; ctx.clearRect(0, 0, w, h); // c.art: the size in art pixels. c itself is finer, so dots and lines glide instead of hopping
+      const key = [w, h, v.cx, v.cy, v.R, v.lat, v.lon, ...been, '/', ...now, '/', ...pop].join(); if (key === last) return; last = key;
+      if (g.width !== w || g.height !== h) { g.width = w; g.height = h; if (gl) gl.viewport(0, 0, w, h); } if (g.style.cssText !== c.style.cssText) g.style.cssText = c.style.cssText;
+      if (!gl) { draw(flat, v, been, now, pop); return; }
+      const P = new Uint8Array(256); for (let i = 0; i < 34; i++) { const lit = now.has(i) || been.has(i), n = (now.has(i) ? (pop !== now && pop.has(i) ? POP : NOW) : been.has(i) ? BEEN : base[i < 6 ? i : i < 10 ? 2 : LAND[i - 10]])[2]; P[i * 4] = n & 255; P[i * 4 + 1] = n >> 8 & 255; P[i * 4 + 2] = n >> 16 & 255; P[i * 4 + 3] = lit ? 255 : 128; }
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 64, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, P);
+      gl.uniform2f(U.size, w, h); gl.uniform2f(U.mid, v.cx, v.cy); gl.uniform1f(U.R, v.R); gl.uniform1f(U.lon, ((v.lon + 180) % 360 + 360) % 360 - 180); gl.uniform1f(U.s0, Math.sin(v.lat * D)); gl.uniform1f(U.c0, Math.cos(v.lat * D)); gl.uniform1f(U.glow, 1 + 2.2 / v.R); gl.uniform1f(U.lined, v.R > 90 ? 1 : 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    return paint;
+  }
+  window.Globe = { ready, draw, painter, project };
 })();
