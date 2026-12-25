@@ -223,7 +223,7 @@ On a pink Canyon Grizl 7 eTap, now with Bikee, a cycling group in Dakar.|Sur un 
 Bikepacking:|Bikepacking :|Bikepacking:
 Geneva to Turin, Geneva to the Swiss Alps in Valais, and Padua to Slovenia and Austria.|de Genève à Turin, de Genève aux Alpes valaisannes, et de Padoue à la Slovénie et l’Autriche.|da Ginevra a Torino, da Ginevra alle Alpi svizzere del Vallese, e da Padova a Slovenia e Austria.
 Run|Course à pied|Corsa
-Five half marathons, in Vicenza and Geneva.|Cinq semi-marathons, à Vicence et à Genève.|Cinque mezze maratone, a Vicenza e a Ginevra.
+Ran 5 official half marathons and took part in regional cross-country competitions.|5 semi-marathons officiels et des compétitions régionales de cross-country.|5 mezze maratone ufficiali e gare regionali di corsa campestre.
 best half marathon.|record sur semi-marathon.|record in mezza maratona.
 best 5 km.|record sur 5 km.|record sui 5 km.
 All three together|Les trois ensemble|Tutti e tre insieme
