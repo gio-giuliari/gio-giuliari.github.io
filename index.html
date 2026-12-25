@@ -15,8 +15,8 @@
 <body>
 <header class="nav"><nav aria-label="Main"><a class="brand" href="#wake" data-go="wake,0">GIO</a><ul>
   <li><a href="#world" data-go="world,.036">Career</a></li><li><a href="#eyes" data-go="eyes,.29">Gallery</a></li><li><a href="#inspo">Inspo</a></li><li><a href="#body" data-go="body,.086">Sport</a></li><li class="opt"><a href="#contact">Contact</a></li>
-  <li><select id="lang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="it">IT</option></select></li>
-</ul></nav></header>
+  <li><button type="button" id="sound"><b aria-hidden="true"><i></i><i></i><i></i><i></i></b><span>Sound on</span></button></li><li><select id="lang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="it">IT</option></select></li>
+</ul></nav><canvas id="sound-strip" aria-hidden="true" hidden></canvas></header>
 
 <main>
   <!-- 1. The head: asleep, awake, taken apart -->
@@ -108,7 +108,7 @@
       <figure class="art"><canvas class="px" data-inspo="rothko" role="img" aria-label="Pixel homage to Mark Rothko: soft fields of colour that slowly change"></canvas><figcaption><b>Mark Rothko</b><span>Colours to stand in front of for a while.</span><a href="https://www.tate.org.uk/art/artists/mark-rothko-1875">See the real thing</a></figcaption></figure>
     </div>
     <div id="tunes">
-    <div class="tunes-head"><h3 class="display">I vibe to…</h3><button type="button" class="pill ghost" id="music" aria-pressed="false">Play music</button></div>
+    <div class="tunes-head"><h3 class="display">I vibe to…</h3></div>
     <div class="tunes">
       <a class="vibe" href="https://open.spotify.com/artist/4LEiUm1SRbFMgfqnQTwUbQ"><canvas class="px" data-inspo="boniver" aria-hidden="true"></canvas><b>Bon Iver</b></a>
       <a class="vibe" href="https://open.spotify.com/artist/5KVUHVqS6B5MZKXf5PXDg1"><canvas class="px" data-inspo="nuvola" aria-hidden="true"></canvas><b>faccianuvola</b></a>
