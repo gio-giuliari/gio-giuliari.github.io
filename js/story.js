@@ -3,12 +3,13 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, seg = (p, a, b) => clamp((p - a) / (b - a)), ease = t => t * t * (3 - 2 * t);
   const S = Sprites, G = Globe, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W, H, hs, wide, tick = 0;
+  let W, H, hs, wide, bar = 0, tick = 0; // bar: how much of a scene a phone's address bar covers
+  const probe = document.createElement('div'); probe.id = 'probe'; document.body.append(probe);
 
   /* ---------- shared pieces ---------- */
   const PICS = PHOTOS.slice(0, 6).map(([file, title, where]) => { const im = new Image(); im.src = `photos/${file}.jpg`; return { im, text: `${title}, ${where}` }; }), tr = window.tr;
   /* the camera dives into the last photo, so a full-size copy replaces it once the page has loaded */
-  addEventListener('load', () => { const im = new Image(); im.onload = () => { PICS[5].im = im; $$('.eye canvas').forEach(c => { if (c.dataset.n === '5') delete c.dataset.n; }); }; im.src = 'photos/river-mouth-large.jpg'; });
+  addEventListener('load', () => { const im = new Image(), use = () => { PICS[5].im = im; $$('.eye canvas').forEach(c => { if (c.dataset.n === '5') delete c.dataset.n; }); }; im.src = 'photos/river-mouth-large.jpg'; im.decode().then(use, () => {}); });
   $$('.stars').forEach((e, k) => { const r = S.rng(5 + k); e.innerHTML = Array.from({ length: 90 }, (_, i) => `<i class="star${i % 8 ? '' : ' big'}" style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 100).toFixed(1)}%;animation-delay:-${(r() * 2.6).toFixed(1)}s"></i>`).join(''); });
   class Head {
     constructor(el) {
@@ -25,15 +26,16 @@
     }
     look(o) { S.draw(this.face, 'face', o); }
     apart(a, beat) { const shift = { lid: -32, brain: -14, fringe: 8, face: 12 }; for (const n in shift) this.L[n].style.transform = `translateY(${shift[n] * a + (n === 'brain' ? beat : 0)}%)`; }
-    label(t) { this.tags.forEach(e => { e.style.setProperty('--t', t); e.style.fontSize = 17 / this.sc + 'px'; }); }
-    pictures(o, n) { this.eyes.forEach(e => { e.style.opacity = Math.round(o * 4) / 4; const { im } = PICS[n], c = $('canvas', e); if (!o || !im.naturalWidth || c.dataset.n === String(n)) return; /* the sharpest 4 by 5 crop the photo has */ c.dataset.n = n; const a = Math.min(im.naturalWidth, im.naturalHeight * .8), b = a / .8; c.width = a; c.height = b; c.getContext('2d').drawImage(im, (im.naturalWidth - a) / 2, (im.naturalHeight - b) / 2, a, b, 0, 0, a, b); }); }
+    label(t) { const k = t && t + '/' + this.sc; if (k === this.k) return; this.k = k; this.tags.forEach(e => { e.style.setProperty('--t', t); e.style.fontSize = 17 / this.sc + 'px'; }); }
+    pictures(o, n) { this.eyes.forEach(e => { e.style.opacity = Math.round(o * 4) / 4; const { im } = PICS[n], c = $('canvas', e); if (!o || !im.naturalWidth || c.dataset.n === String(n)) return; /* the sharpest 4 by 5 crop the photo has */ c.dataset.n = n; const a = Math.min(im.naturalWidth, im.naturalHeight * .8), b = a / .8; const z = Math.min(1, W * 1.4 * Math.min(3, devicePixelRatio) / a); c.width = a * z; c.height = b * z; c.getContext('2d').drawImage(im, (im.naturalWidth - a) / 2, (im.naturalHeight - b) / 2, a, b, 0, 0, c.width, c.height); }); }
   }
   class Film {
     constructor(sel, rest) { this.el = $(sel); this.stage = $('.stage', this.el); this.rest = rest; this.p = 0; this.panels = $$('.panel', this.stage).map(e => ({ e, t: e.dataset.in.split(',').map(Number) })); films.push(this); }
-    span() { return this.el.offsetHeight - H; }
-    want() { const v = clamp((scrollY - this.el.offsetTop) / this.span()); return calm ? this.rest.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a) : v; }
-    near() { const r = this.el.getBoundingClientRect(); return r.bottom > -80 && r.top < H + 80; }
-    show() { this.panels.forEach(({ e, t: [a, b, c, d] }) => { const o = seg(this.p, a, b) * (1 - seg(this.p, c, d)); e.style.setProperty('--o', o); e.style.visibility = o > .02 ? 'visible' : 'hidden'; }); }
+    size() { this.top = this.el.offsetTop; this.tall = this.el.offsetHeight; }
+    span() { return this.tall - H; }
+    want() { const v = clamp((scrollY - this.top) / this.span()); return calm ? this.rest.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a) : v; }
+    near() { const y = this.top - scrollY; return y + this.tall > -80 && y < H + 80; }
+    show() { this.panels.forEach(q => { const { e, t: [a, b, c, d] } = q, o = seg(this.p, a, b) * (1 - seg(this.p, c, d)); if (o === q.o) return; q.o = o; e.style.setProperty('--o', o); e.style.visibility = o > .02 ? 'visible' : 'hidden'; }); }
     layout() {} render() {}
   }
   const films = [], blink = () => !calm && tick % 34 > 31;
@@ -44,12 +46,14 @@
     const f = new Film('#wake', [0, .32, .6, .78]), head = new Head($('.head', f.stage)), giant = $('.giant'), hint = $('.hint', f.stage), stars = $('.stars', f.stage);
     const SKY = ['#070b1f', '#131c42', '#3e356c', '#8466a0', '#e0858a', '#f3b48c', '#b9dcf0', '#8cc8ee'], UP = ['#8cc8ee', '#5a95cf', '#33599e', '#1c2f66', '#0f1838', '#070b1f'];
     let keys;
+    /* more shirt below the head, for phones: Gio starts above the address bar, and nothing is empty when it hides */
+    head.look({ eyes: 'closed' }); const more = document.createElement('canvas'), F = head.face; more.className = 'px more'; more.width = F.width; more.height = 1; more.getContext('2d').drawImage(F, 0, F.height - 1, F.width, 1, 0, 0, F.width, 1); head.L.face.append(more);
     f.layout = () => {
       const small = wide ? .72 : Math.min(.62, H * .25 / (64 * hs)), low = Math.max(1, (.5 + 32 * hs / H) * .98), x = wide ? .27 : .36, y = wide ? .6 : .39;
-      keys = [[0, 32, 64, .5, low, 1.12], [.18, 32, 64, .5, 1, 1.12], [.38, 32, 64, .5, 1, 1.12], [.52, 32, 32, x, y, small], [.88, 32, 32, x, y, small], [1, 32, 32, x, 1.7, small]];
+      keys = [[0, 32, 64, .5, low - bar / H, 1.12], [.18, 32, 64, .5, 1, 1.12], [.38, 32, 64, .5, 1, 1.12], [.52, 32, 32, x, y, small], [.88, 32, 32, x, y, small], [1, 32, 32, x, 1.7, small]];
     };
     f.render = p => {
-      head.camera(keys, p);
+      head.camera(keys, p); more.style.visibility = p < .3 ? 'inherit' : 'hidden';
       const up = Math.floor(seg(p, .87, .97) * 5.99); f.stage.style.background = up ? UP[up] : SKY[Math.floor(seg(p, .06, .2) * 7.99)];
       stars.style.opacity = Math.max(1 - seg(p, .05, .12), seg(p, .93, .98));
       giant.style.opacity = 1 - seg(p, .14, .18); giant.style.transform = `translateY(${-seg(p, .03, .18) * 12}vh)`; hint.style.opacity = 1 - seg(p, .008, .04);
@@ -107,7 +111,7 @@
       x.drawImage(S.sprite('act', { pose: 'wave', f: Math.floor(t * 28) % 8, mouth: 'smile' }), Math.round(g.x - 38), Math.round(y));
       levelup.style.transform = `translate(${Math.round(g.x * W / w)}px, ${Math.round((wide ? g.y - 80 : g.y + 12) * H / h)}px) translateX(-50%)`;
     };
-    let loaded = false, last = ''; addEventListener('lang', () => { last = ''; });
+    let loaded = false, last = '', wides = []; addEventListener('lang', () => { last = ''; wides = []; });
     G.ready.then(() => { loaded = true; last = ''; }, () => box.remove());
     f.layout = () => { A = Math.max(3, Math.round(Math.sqrt(W * H / 57600))); /* about the same number of art pixels on every screen */ c.width = Math.ceil(W / A); c.height = Math.ceil(H / A); last = ''; };
     f.pos = i => (i + .5) / N;
@@ -134,7 +138,7 @@
       PLACES.forEach((q, j) => {
         const s = G.project(v, q.lat, q.lon), on = show.includes(q.name) && s.front && s.x > 0 && s.x < w && s.y > 12 && s.y < h;
         if (s.front && (on || near === N - 1)) { dot(s, 6, '#070b1f'); dot(s, 4, '#fff'); if (!q.been) dot(s, 2, '#070b1f'); }
-        labels[j].style.visibility = on ? 'visible' : 'hidden'; if (on) labels[j].style.transform = `translate(${Math.round(Math.min(s.x * sx, W - labels[j].offsetWidth + 4))}px, ${Math.round(s.y * sy)}px)`;
+        labels[j].style.visibility = on ? 'visible' : 'hidden'; if (on) labels[j].style.transform = `translate(${Math.round(Math.min(s.x * sx, W - (wides[j] = wides[j] || labels[j].offsetWidth) + 4))}px, ${Math.round(s.y * sy)}px)`;
       });
       party(G.project(v, 46.2, 6.15), u, w, h);
       if (near === REG) {
@@ -227,10 +231,11 @@
   }
 
   /* ---------- run ---------- */
-  const go = (f, p) => scrollTo({ top: f.el.offsetTop + p * f.span(), behavior: 'auto' });
+  const go = (f, p) => scrollTo({ top: f.top + p * f.span(), behavior: 'auto' });
   $$('[data-go]').forEach(a => a.addEventListener('click', e => { const [sel, p] = a.dataset.go.split(','), f = films.find(q => q.el.id === sel); if (f) { e.preventDefault(); go(f, +p); } }));
-  function layout() {
-    const st = films[0].stage; W = st.clientWidth; H = st.clientHeight; wide = W >= 900; hs = Math.max(3, Math.floor(Math.min(W * .8, H * .62) / 64));
+  function layout() { /* phones call this each time the address bar slides; the scenes only change when their own size does */
+    if (films[0].stage.clientWidth === W && films[0].stage.clientHeight === H && probe.offsetHeight === bar) return;
+    const st = films[0].stage; W = st.clientWidth; H = st.clientHeight; bar = probe.offsetHeight; wide = W >= 900; document.documentElement.classList.toggle('short', H <= 760); hs = Math.max(3, Math.floor(Math.min(W * .8, H * .62) / 64));
     document.documentElement.style.setProperty('--hs', hs + 'px'); document.documentElement.style.setProperty('--s', Math.max(3, hs - 2) + 'px'); films.forEach(f => f.layout());
   }
   let last = 0, wait = 0, hidden = false;
@@ -238,8 +243,9 @@
   function frame(now) {
     const dt = Math.min(50, now - last); last = now; if (hidden) { requestAnimationFrame(frame); return; }
     if ((wait += dt) > 100) { wait = 0; if (!calm) tick++; }
+    films.forEach(f => f.size()); /* measure everything first, then draw: mixing the two makes phones lay out the page again and again */
     films.forEach(f => { const v = f.want(), d = v - f.p; if (!f.near()) { f.p = v; return; } f.p = calm || Math.abs(d) < .0002 ? v : f.p + d * (1 - Math.exp(-dt / 110)); f.show(); f.render(f.p); });
     requestAnimationFrame(frame);
   }
-  addEventListener('resize', layout); layout(); films.forEach(f => { f.p = f.want(); }); requestAnimationFrame(frame);
+  addEventListener('resize', layout); layout(); films.forEach(f => { f.size(); f.p = f.want(); }); requestAnimationFrame(frame);
 }
