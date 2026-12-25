@@ -209,7 +209,7 @@ At Club Olympique Dakar, with coach Ousmane.|Au Club Olympique Dakar, avec le co
 Then the legs|Puis les jambes|Poi le gambe
 In the water, on the bike, on the road.|Dans l’eau, à vélo, sur la route.|In acqua, in bici, su strada.
 Water polo|Water-polo|Pallanuoto
-Played in Italy’s third division, and in four national finals with the under-15s and under-17s. Also refereed junior and senior matches.|Troisième division italienne, et quatre finales nationales en moins de 15 ans et moins de 17 ans. Aussi l’arbitrage de matchs juniors et seniors.|Terza serie italiana e quattro finali nazionali con under 15 e under 17. Anche l’arbitraggio di partite giovanili e senior.
+Played in Italy’s third division, won several regional titles and participated in four national finals with the under-15s and under-17s. Also refereed junior and senior matches.|Troisième division italienne, plusieurs titres régionaux et quatre finales nationales avec les moins de 15 ans et les moins de 17 ans. Aussi arbitre de matchs juniors et seniors.|Terza serie italiana, diversi titoli regionali e quattro finali nazionali con under 15 e under 17. Anche l’arbitraggio di partite giovanili e senior.
 Triathlon, 1 of 3|Triathlon, 1 sur 3|Triathlon, 1 di 3
 Triathlon, 2 of 3|Triathlon, 2 sur 3|Triathlon, 2 di 3
 Triathlon, 3 of 3|Triathlon, 3 sur 3|Triathlon, 3 di 3
